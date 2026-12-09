@@ -1,1 +1,0 @@
-import{j as e}from"./react-BLG8eELP.js";function i({job:s}){return e.jsxs("figure",{className:"rev rev--slot",children:[e.jsx("blockquote",{children:e.jsx("p",{children:"A real customer review goes here."})}),e.jsxs("figcaption",{children:[e.jsx("span",{children:"Customer name"}),e.jsx("span",{className:"label",children:s})]})]})}export{i as R};
