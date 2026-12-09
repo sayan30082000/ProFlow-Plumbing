@@ -1,0 +1,24 @@
+# ProFlow Plumbing — Night Shift
+
+Website for ProFlow Plumbing: five pages (Home, Services, Pricing, About, Contact) plus a 404, with a 3D valve-wheel hero.
+
+Built with React 19, TypeScript, Vite 6, Tailwind CSS 4, three.js / React Three Fiber, GSAP and Motion.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5313
+npm run build    # production build in dist/
+```
+
+## Filling in the real details
+
+Every business fact (phone, email, hours, service area, licence, insurance, guarantee, prices, response time) lives in one file: `src/content/business.ts`. Each value is a placeholder token such as `[Phone]` until you replace it. Tokens show on the site as dashed cyan chips; real values show as plain text, and the call links become `tel:` links automatically.
+
+- Reviews are empty slots until real, permitted reviews are added.
+- Photos are placeholders from Unsplash (`src/content/photos.ts`), each tagged "Placeholder photo".
+- The booking form on `/contact` is a preview and does not send anything yet.
+- `public/robots.txt` and `public/sitemap.xml` use `https://www.proflowplumbing.example`; swap in the real domain.
+
+Design tokens, components and motion rules are documented in `DESIGN-SYSTEM.md`.

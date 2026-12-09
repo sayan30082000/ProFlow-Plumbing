@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SITE_URL placeholder: replace https://www.proflowplumbing.example with the live domain (same value as src/content/business.ts). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.proflowplumbing.example/</loc></url>
+  <url><loc>https://www.proflowplumbing.example/services</loc></url>
+  <url><loc>https://www.proflowplumbing.example/pricing</loc></url>
+  <url><loc>https://www.proflowplumbing.example/about</loc></url>
+  <url><loc>https://www.proflowplumbing.example/contact</loc></url>
+</urlset>

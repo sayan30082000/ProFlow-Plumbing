@@ -1,0 +1,100 @@
+import { business } from '../content/business';
+import { photos } from '../content/photos';
+import { ClosingCta } from '../components/ClosingCta';
+import { Led } from '../components/Led';
+import { Ph } from '../components/Ph';
+import { Photo } from '../components/Photo';
+import { ReviewSlot } from '../components/ReviewSlot';
+import { SectionHeading } from '../components/SectionHeading';
+import { Seo } from '../components/Seo';
+
+const VISIT = [
+  { t: 'You ring or book', d: 'Tell us what you can see. If water is still running, we talk you through shutting it off first.' },
+  { t: 'We arrive and look', d: 'Your plumber finds the cause before talking about the fix. You can watch, ask, or put the kettle on.' },
+  { t: 'Price in writing', d: 'You get the price on paper before any work starts. If you want to think about it, that’s fine.' },
+  { t: 'Fixed, tested, tidied', d: 'We fix it, test it under pressure, show you what was done and leave the space as we found it.' },
+];
+
+export default function About() {
+  return (
+    <>
+      <Seo
+        title="About: how ProFlow Plumbing works"
+        description="Who ProFlow Plumbing is and how a visit works: find the cause, agree the price in writing, fix it, test it, tidy up."
+        path="/about"
+      />
+      <section className="sec page-top" aria-labelledby="page-title">
+        <div className="wrap about-top">
+          <div className="about-copy">
+            <p className="label">About</p>
+            <h1 id="page-title">Plumbers who pick up the phone.</h1>
+            <p className="lede">
+              ProFlow Plumbing fixes the things that stop a house working: burst pipes, blocked drains, hidden leaks, cold showers.
+              We would rather tell you a part costs less than a new unit than sell you the unit.
+            </p>
+            <p>
+              We work the way we would want a tradesperson to work in our own homes. Turn up when we say. Find the actual cause.
+              Agree the price before the work. Leave it clean. If it can wait until morning without harm, we will tell you that too.
+            </p>
+          </div>
+          <dl className="facts" aria-label="Business details">
+            <div><dt>Licence</dt><dd><Ph>{business.licence}</Ph></dd></div>
+            <div><dt>Insurance</dt><dd><Ph>{business.insurance}</Ph></dd></div>
+            <div><dt>Guarantee</dt><dd><Ph>{business.guarantee}</Ph></dd></div>
+            <div><dt>Service area</dt><dd><Ph>{business.serviceArea}</Ph></dd></div>
+            <div><dt>Emergency line</dt><dd><Ph>{business.emergencyHours}</Ph></dd></div>
+            <div><dt>Working since</dt><dd><Ph>{business.year}</Ph></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="sec how" aria-labelledby="visit-title">
+        <div className="wrap">
+          <SectionHeading id="visit-title" label="How a visit works" title="Four things happen. In this order." />
+          <ol className="visit">
+            {VISIT.map((v, i) => (
+              <li key={v.t}>
+                <span className="visit-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{v.t}</h3>
+                <p>{v.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="gallery-title">
+        <div className="wrap">
+          <SectionHeading
+            id="gallery-title"
+            label="On the job"
+            title="Under sinks, behind walls."
+            aside={<p>Placeholder photos for now. These are swapped for ProFlow’s own job photos.</p>}
+          />
+          <div className="gallery">
+            <Photo photo={photos.sinkBlue3} sizes="(max-width: 767px) 100vw, 50vw" className="g-a" />
+            <Photo photo={photos.gloves} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-b" />
+            <Photo photo={photos.redValve} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-c" />
+            <Photo photo={photos.wrenches} sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 800, 1200]} className="g-d" />
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sec--tight" aria-labelledby="reviews-title">
+        <div className="wrap rev-grid">
+          <div className="rev-intro">
+            <p className="label label--led"><Led />Reviews</p>
+            <h2 id="reviews-title">In customers’ words.</h2>
+            <p>Only real reviews go here, with the customer’s permission.</p>
+          </div>
+          <div className="rev-list">
+            <ReviewSlot job="Emergency repair" />
+            <ReviewSlot job="Pipe repair" />
+            <ReviewSlot job="Fixtures" />
+          </div>
+        </div>
+      </section>
+      <ClosingCta />
+    </>
+  );
+}
