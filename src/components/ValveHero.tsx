@@ -104,6 +104,25 @@ export function ValveHero() {
     }
   }, torchOn);
 
+  // The valve gets the space above the status panel, never behind it: --valve-h ends the stage
+  // a gap above the panel's top edge (CSS uses it on wide screens, where the two share a column).
+  useEffect(() => {
+    const hero = heroRef.current;
+    const status = hero?.querySelector<HTMLElement>('.status');
+    if (!hero || !status) return;
+    const fit = () => {
+      let top = 0;
+      for (let el: HTMLElement | null = status; el && el !== hero; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      hero.style.setProperty('--valve-h', `${Math.max(0, top - 28)}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(hero);
+    ro.observe(status);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, []);
+
   const onReady = useCallback(() => setReady(true), []);
   const show3d = webgl && !failed;
 

@@ -221,7 +221,7 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   linear-gradient(0deg, var(--color-night) 0%, var(--color-night-0) 38%); }
 .hero-tag { left: auto; right: var(--spacing-gutter); bottom: auto; top: var(--spacing-4); z-index: 1; }
 
-.valve-stage { position: absolute; z-index: -1; top: 0; right: 0; width: 58%; height: 66%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.valve-stage { position: absolute; z-index: -1; top: 0; right: 0; width: 58%; height: var(--valve-h, 66%); pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
 .valve-poster-wrap, .valve-canvas { position: absolute; inset: 0; }
 .valve-poster-wrap { display: grid; place-items: center; transition: opacity var(--duration-fade) ease; }
 .valve-poster { height: 70%; width: auto; max-width: 92%; }
@@ -581,7 +581,7 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   .menu-btn { display: inline-flex; }
   .nav { display: none; }
 
-  .valve-stage { width: 52%; height: 58%; }
+  .valve-stage { width: 52%; height: var(--valve-h, 58%); }
   .hero-copy { grid-column: 1 / span 6; }
   .status { grid-column: 1 / span 7; }
   .hero-shade { background:
