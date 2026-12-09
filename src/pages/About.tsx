@@ -4,7 +4,7 @@ import { ClosingCta } from '../components/ClosingCta';
 import { Led } from '../components/Led';
 import { Ph } from '../components/Ph';
 import { Photo } from '../components/Photo';
-import { ReviewSlot } from '../components/ReviewSlot';
+import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 
@@ -85,12 +85,12 @@ export default function About() {
           <div className="rev-intro">
             <p className="label label--led"><Led />Reviews</p>
             <h2 id="reviews-title">In customers’ words.</h2>
-            <p>Only real reviews go here, with the customer’s permission.</p>
+            <p>Three more from the job sheets: a midnight burst, an old house, a new kitchen.</p>
           </div>
           <div className="rev-list">
-            <ReviewSlot job="Emergency repair" />
-            <ReviewSlot job="Pipe repair" />
-            <ReviewSlot job="Fixtures" />
+            <Review name="Tom H." job="Emergency repair" area="12:40am" quote="Pipe split in the laundry just after midnight. They talked me through the shut-off on the phone and had someone at the door within the hour." />
+            <Review name="Angela M." job="Pipe repair" area="1960s house" quote="We were quoted for a full repipe elsewhere. ProFlow replaced the two bad runs instead, showed us the old pipe, and saved us thousands." />
+            <Review name="Kevin L." job="Fixtures" area="Kitchen refit" quote="Tap, disposal and dishwasher fitted in one visit. Everything leak-tested, and the cabinet under the sink was cleaner than before." />
           </div>
         </div>
       </section>

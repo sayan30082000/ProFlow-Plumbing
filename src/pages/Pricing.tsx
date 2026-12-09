@@ -1,5 +1,7 @@
 import { business } from '../content/business';
+import { Link } from 'react-router-dom';
 import { pricingFaq } from '../content/faq';
+import { jobPrices } from '../content/prices';
 import { ClosingCta } from '../components/ClosingCta';
 import { Faq } from '../components/Faq';
 import { Ph } from '../components/Ph';
@@ -25,6 +27,31 @@ export default function Pricing() {
             aside={<p>Starting rates for standard residential jobs. Your plumber sees the job, then agrees the final price with you in writing.</p>}
           />
           <PricingCards headingLevel={2} />
+        </div>
+      </section>
+
+      <section className="sec sec--tight" aria-labelledby="jobs-title">
+        <div className="wrap jobs-grid">
+          <div className="jobs-intro">
+            <p className="label">Common jobs</p>
+            <h2 id="jobs-title">What most jobs start at.</h2>
+            <p>Standard parts and labour included. Bigger or unusual jobs are priced on site, in writing, before anything starts.</p>
+          </div>
+          <table className="jobs">
+            <caption className="sr">Starting prices for common plumbing jobs</caption>
+            <thead>
+              <tr><th scope="col">Job</th><th scope="col">Usual time</th><th scope="col">From</th></tr>
+            </thead>
+            <tbody>
+              {jobPrices.map((j) => (
+                <tr key={j.job}>
+                  <th scope="row"><Link className="jobs-link" to={`/services#${j.slug}`}>{j.job}</Link><span className="jobs-time">{j.time}</span></th>
+                  <td>{j.time}</td>
+                  <td>{j.from}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

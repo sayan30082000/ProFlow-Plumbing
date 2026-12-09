@@ -6,11 +6,11 @@ import { business } from './business';
 export const homeFaq: QA[] = [
   {
     q: 'Do you charge for quotes?',
-    a: <p>The service call is <Ph>{business.prices.serviceCall}</Ph> and covers the visit and diagnosis. Whether it is waived when you go ahead with the repair is <Ph after=".">{business.serviceCallWaiver}</Ph></p>,
+    a: <p>The service call is <Ph>{business.prices.serviceCall}</Ph> and covers the visit and diagnosis. It’s waived if you go ahead with the repair.</p>,
   },
   {
     q: 'How fast can you come?',
-    a: <p>Arrival time: <Ph after=".">{business.responseTime}</Ph> The emergency line is answered <Ph after=".">{business.emergencyHours}</Ph> When you call we tell you honestly when to expect someone.</p>,
+    a: <p>Emergencies: a plumber with you in about <Ph after=".">{business.responseTime}</Ph> Booked visits: same day if you book before noon. The emergency line is answered <Ph after=".">{business.emergencyHours}</Ph> When you call we tell you honestly when to expect someone.</p>,
   },
   {
     q: 'Are you licensed?',
@@ -37,7 +37,7 @@ export const pricingFaq: QA[] = [
   },
   {
     q: 'What does the Home Care Plan cover?',
-    a: <p>A yearly check of the whole system and a water-heater flush, with priority booking. The exact list, price and repair discount are <Ph after=".">{business.homeCareTerms}</Ph></p>,
+    a: <p>A yearly check of the whole system and a water-heater flush, with priority booking. Plus 15% off repairs and no call-out fee, for <Ph>{business.prices.homeCarePlan}</Ph> a month. Cancel any time.</p>,
   },
 ];
 

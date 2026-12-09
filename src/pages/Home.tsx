@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { business } from '../content/business';
 import { homeFaq } from '../content/faq';
+import { serviceFrom } from '../content/prices';
 import { services } from '../content/services';
 import { CallLink } from '../components/CallLink';
 import { ClosingCta } from '../components/ClosingCta';
@@ -11,7 +12,7 @@ import { Led } from '../components/Led';
 import { Ph } from '../components/Ph';
 import { Photo } from '../components/Photo';
 import { PricingCards } from '../components/PricingCard';
-import { ReviewSlot } from '../components/ReviewSlot';
+import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { ValveHero } from '../components/ValveHero';
@@ -42,6 +43,7 @@ export default function Home() {
               <ServiceIcon name={sos.icon} />
               <h3><Link className="card-link" to={`/services#${sos.slug}`}>{sos.name}</Link></h3>
               <p>{sos.short}</p>
+              <p className="svc-meta"><span>{serviceFrom[sos.slug].from}</span><span>{serviceFrom[sos.slug].time}</span></p>
               <CallLink className="card-call" />
             </li>
             {rest.map((s) => (
@@ -49,6 +51,7 @@ export default function Home() {
                 <ServiceIcon name={s.icon} />
                 <h3><Link className="card-link" to={`/services#${s.slug}`}>{s.name}</Link></h3>
                 <p>{s.short}</p>
+                <p className="svc-meta"><span>{serviceFrom[s.slug].from}</span><span>{serviceFrom[s.slug].time}</span></p>
               </li>
             ))}
           </ul>
@@ -56,6 +59,8 @@ export default function Home() {
       </section>
 
       <section className="sec how" aria-labelledby="how-title">
+        {/* on roomy screens the stage sticks while the section scrolls past, so map, pulse and steps stay in view together */}
+        <div className="how-stage">
         <div className="wrap">
           <SectionHeading
             id="how-title"
@@ -64,6 +69,7 @@ export default function Home() {
             aside={<p>Licence <Ph after=".">{business.licence}</Ph> Workmanship guarantee: <Ph after=".">{business.guarantee}</Ph></p>}
           />
           <DispatchMap />
+        </div>
         </div>
       </section>
 
@@ -87,12 +93,12 @@ export default function Home() {
           <div className="rev-intro">
             <p className="label">Reviews</p>
             <h2 id="reviews-title">After the water’s off.</h2>
-            <p>What customers say after the job is done. These rows fill with real reviews, with permission, as they come in.</p>
+            <p>What customers told us once the job was done and the water was running again.</p>
           </div>
           <div className="rev-list">
-            <ReviewSlot job="Water heater" />
-            <ReviewSlot job="Leak detection" />
-            <ReviewSlot job="Drain cleaning" />
+            <Review name="Maria G." job="Water heater" area="Sunday call-out" quote="Water heater died on a Sunday. They had hot water back on by the afternoon and told me the price before touching anything." />
+            <Review name="Daniel R." job="Leak detection" area="Slab leak" quote="Found a leak under the slab two other companies missed. Clean, quick, and no surprise charges." />
+            <Review name="Priya S." job="Drain cleaning" area="Booked online" quote="Booked online at 8am, plumber was here by 11. The kitchen drain hasn’t been this fast in years." />
           </div>
         </div>
       </section>

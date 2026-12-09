@@ -82,15 +82,19 @@ function buildNetwork() {
   return { nodes, edges: [...edges].map((e) => e.split('-').map(Number) as [number, number]), route, pts, cum, total, keyAt };
 }
 
+export const PIN_QUERY = '(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)';
+
 const STEPS = [
   { title: 'Your call', body: <>Call <Ph>{business.phone}</Ph> or book online. Tell us what you can see and where you are, and we help you shut the water off if it’s still running.</> },
-  { title: 'Plumber on the way', body: <>We tell you who is coming and when to expect them. Arrival time: <Ph after=".">{business.responseTime}</Ph> Any after-hours fee is told to you before anyone is sent.</> },
+  { title: 'Plumber on the way', body: <>We tell you who is coming and when to expect them. For emergencies that is usually <Ph after=".">{business.responseTime}</Ph> Any after-hours fee is told to you before anyone is sent.</> },
   { title: 'Fixed', body: <>Your plumber finds the cause, agrees the price with you in writing, then fixes it, tests it and tidies up.</> },
 ];
 
 export function DispatchMap() {
   const reduced = useReducedMotion();
   const narrow = useMediaQuery('(max-width: 767px)');
+  // same query as the sticky stage in index.css: the section holds still while the pulse runs
+  const pinned = useMediaQuery(PIN_QUERY);
   const secRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const net = useMemo(buildNetwork, []);
@@ -215,10 +219,14 @@ export function DispatchMap() {
       gsap.to(state, {
         p: 1,
         ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top 72%', end: 'bottom 55%', scrub: 0.6 },
+        scrollTrigger: pinned
+          ? { trigger: el.closest('section') ?? el, start: 'top top', end: 'bottom bottom', scrub: 0.6 }
+          : { trigger: el, start: 'top 72%', end: 'bottom 55%', scrub: 0.6 },
         onUpdate: () => {
-          progress.current = state.p;
-          const n = net.keyAt.filter((k) => state.p >= k - 0.001).length;
+          // pinned: the route completes at 80% of the runway, so "Fixed" holds on screen before the page moves on
+          const p = pinned ? Math.min(1, state.p / 0.8) : state.p;
+          progress.current = p;
+          const n = net.keyAt.filter((k) => p >= k - 0.001).length;
           setReached((r) => (r === n ? r : n));
           drawRef.current();
         },
@@ -233,7 +241,7 @@ export function DispatchMap() {
       window.clearTimeout(t);
       ctx.revert();
     };
-  }, [reduced, narrow, net]);
+  }, [reduced, narrow, pinned, net]);
 
   return (
     <div className="dispatch" ref={secRef}>

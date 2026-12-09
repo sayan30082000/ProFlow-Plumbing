@@ -103,7 +103,7 @@ export function Footer() {
               any work begins. Emergency visits outside normal hours may carry an after-hours fee of <Ph after=",">{business.afterHoursFee}</Ph>{' '}
               which we always tell you before dispatch.
             </p>
-            <p>© {year} ProFlow Plumbing</p>
+            <p>© {year} ProFlow Plumbing. Design capstone demo: names, numbers, prices and reviews are sample data.</p>
           </div>
         </div>
       </div>

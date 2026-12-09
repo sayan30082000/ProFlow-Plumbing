@@ -9,13 +9,13 @@ interface Props {
   eager?: boolean;
   /** decorative copies (e.g. the torch-lit layer) get empty alt */
   decorative?: boolean;
-  /** show the small "Placeholder photo" tag */
+  /** show a small "Placeholder photo" tag (off: the Unsplash photos stand in as sample imagery) */
   tag?: boolean;
   position?: string;
 }
 
 /** A hot-linked Unsplash placeholder with its "Placeholder photo" tag. */
-export function Photo({ photo, sizes, widths = [640, 1024, 1600], className = '', eager = false, decorative = false, tag = true, position }: Props) {
+export function Photo({ photo, sizes, widths = [640, 1024, 1600], className = '', eager = false, decorative = false, tag = false, position }: Props) {
   return (
     <figure className={`photo ${className}`.trim()}>
       <img

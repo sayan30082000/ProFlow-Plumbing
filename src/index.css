@@ -276,6 +276,31 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .ico .ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .card h3 { font-size: var(--text-xl); font-weight: 600; letter-spacing: 0.02em; }
 .card p { color: var(--color-soft); font-size: var(--text-sm); max-width: 40ch; }
+.card p.svc-meta { margin-top: auto; padding-top: var(--spacing-3); border-top: 1px solid var(--color-line); max-width: none; display: flex; justify-content: space-between; gap: var(--spacing-3); font-variant-numeric: tabular-nums; }
+.svc-meta span:first-child { color: var(--color-white); font-weight: 600; }
+.card--sos p.svc-meta { margin-top: var(--spacing-2); max-width: 420px; border-color: var(--color-line-2); }
+
+/* pricing: the common-jobs rate card */
+.jobs-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-5); row-gap: var(--spacing-6); }
+.jobs-intro { grid-column: 1 / span 4; position: sticky; top: calc(var(--spacing-head) + var(--spacing-6)); align-self: start; }
+.jobs-intro .label { margin-bottom: var(--spacing-3); }
+.jobs-intro h2 { font-size: var(--text-2xl); }
+.jobs-intro p:not(.label) { color: var(--color-soft); margin-top: var(--spacing-4); max-width: 34ch; }
+.jobs { grid-column: 6 / span 7; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.jobs thead th { font-family: var(--font-head); font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-cyan); text-align: left; padding: 0 0 var(--spacing-3); border-bottom: 1px solid var(--color-line-2); }
+.jobs th[scope=row], .jobs td { padding: var(--spacing-3) 0; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: baseline; }
+.jobs th[scope=row] { font-weight: 500; padding-right: var(--spacing-4); }
+.jobs td { color: var(--color-soft); font-size: var(--text-sm); white-space: nowrap; padding-right: var(--spacing-4); }
+.jobs td:last-child { text-align: right; padding-right: 0; color: var(--color-white); font-weight: 600; }
+.jobs thead th:last-child { text-align: right; }
+.jobs-link { color: inherit; text-decoration: none; }
+.jobs-time { display: none; }
+@media (max-width: 600px) {
+  .jobs thead th:nth-child(2), .jobs td:nth-child(2) { display: none; }
+  .jobs-time { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-soft); margin-top: 2px; }
+  .jobs td:last-child { white-space: normal; }
+}
+.jobs-link:hover { color: var(--color-cyan); }
 .card-link { text-decoration: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .card-link:focus-visible { outline: none; }
@@ -327,6 +352,28 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .steps p { color: var(--color-soft); max-width: 38ch; }
 .dispatch-foot { margin-top: var(--spacing-7); padding-top: var(--spacing-5); border-top: 1px solid var(--color-line); color: var(--color-soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4em; }
 
+/* Sticky stage: the section is a tall runway; the stage (heading, map, steps) sticks under the header
+   and fills the screen while the pulse runs Your call -> Fixed, then the page scrolls on. */
+@media (min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .how { height: 250svh; padding-block: 0; }
+  .how-stage { position: sticky; top: var(--spacing-head); height: calc(100svh - var(--spacing-head)); display: flex; flex-direction: column; padding-block: var(--spacing-7) var(--spacing-6); }
+  .how-stage > .wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .how .sec-head { margin-bottom: var(--spacing-5); }
+  .how .dispatch { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .how .dispatch-map { aspect-ratio: auto; flex: 1; min-height: 180px; margin-bottom: var(--spacing-6); }
+  .how .steps li { padding-top: var(--spacing-6); }
+  .how .dispatch-foot { margin-top: var(--spacing-5); padding-top: var(--spacing-4); }
+}
+@media (min-width: 768px) and (min-height: 640px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
+  .how-stage { padding-block: var(--spacing-6) var(--spacing-4); }
+  .how .sec-head h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+  .how .dispatch-map { min-height: 140px; margin-bottom: var(--spacing-5); }
+  .how .steps li { padding-top: var(--spacing-5); }
+  .how .steps h3 { font-size: var(--text-lg); }
+  .how .steps p { font-size: var(--text-sm); }
+  .how .dispatch-foot { margin-top: var(--spacing-4); padding-top: var(--spacing-3); }
+}
+
 /* ---------- pricing ---------- */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: var(--spacing-5); }
 .plan { display: grid; grid-template-rows: subgrid; grid-row: span 4; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-2); padding: var(--spacing-6); }
@@ -361,9 +408,9 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .rev figcaption { grid-row: 1; grid-column: 1; display: flex; flex-direction: column; gap: var(--spacing-1); font-weight: 600; }
 .rev figcaption .label { font-size: var(--text-xs); }
 .rev blockquote { grid-column: 2; grid-row: 1; font-size: var(--text-lg); line-height: 1.5; }
-.rev--slot blockquote, .rev--slot figcaption > span:first-child { color: var(--color-soft); }
-.rev--slot blockquote p::before { content: "“"; color: var(--color-cyan); }
-.rev--slot blockquote p::after { content: "”"; color: var(--color-cyan); }
+.rev blockquote p::before { content: "“"; color: var(--color-cyan); margin-left: -0.45em; }
+.rev blockquote p::after { content: "”"; color: var(--color-cyan); }
+.rev-area { font-size: var(--text-sm); font-weight: 400; color: var(--color-soft); }
 
 /* ---------- faq ---------- */
 .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-5); row-gap: var(--spacing-6); }
@@ -588,6 +635,8 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
     linear-gradient(90deg, var(--color-night) 0%, var(--color-night-90) 40%, var(--color-night-40) 100%),
     linear-gradient(0deg, var(--color-night) 0%, var(--color-night-0) 50%); }
   .trust ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs-intro, .jobs { grid-column: 1 / -1; }
+  .jobs-intro { position: static; }
   .sec { padding-block: var(--spacing-8); }
   .sec-head > div:first-child { grid-column: 1 / span 10; }
   .sec-head .aside { grid-column: 1 / span 8; margin-top: var(--spacing-4); }

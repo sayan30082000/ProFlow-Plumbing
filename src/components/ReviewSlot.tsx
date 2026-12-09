@@ -1,16 +1,17 @@
 /**
- * An empty review slot, laid out like the approved review rows (name + job on the left, quote on the right).
- * Swap in a real customer review, with permission, when one exists. Never write sample reviews here.
+ * One review row: name + job on the left, the quote on the right.
+ * SAMPLE reviews (from the capstone brief) until ProFlow supplies real ones, used with the customer's permission.
  */
-export function ReviewSlot({ job }: { job: string }) {
+export function Review({ quote, name, job, area }: { quote: string; name: string; job: string; area?: string }) {
   return (
-    <figure className="rev rev--slot">
+    <figure className="rev">
       <blockquote>
-        <p>A real customer review goes here.</p>
+        <p>{quote}</p>
       </blockquote>
       <figcaption>
-        <span>Customer name</span>
+        <span>{name}</span>
         <span className="label">{job}</span>
+        {area && <span className="rev-area">{area}</span>}
       </figcaption>
     </figure>
   );

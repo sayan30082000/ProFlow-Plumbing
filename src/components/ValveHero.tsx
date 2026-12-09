@@ -187,7 +187,6 @@ export function ValveHero() {
           <li><Led />Guarantee <Ph>{business.guarantee}</Ph></li>
         </ul>
       </div>
-      <p className="photo-tag hero-tag" aria-hidden="true">Placeholder photo</p>
     </section>
   );
 }

@@ -1,5 +1,7 @@
 /**
- * ALL business facts live in this one file. Every value is a placeholder token until ProFlow supplies the real detail.
+ * ALL business facts live in this one file.
+ * SAMPLE DATA: these values come from the capstone brief (docs/shared-content.md) plus typical US figures
+ * for a residential plumber (after-hours fee, arrival time). Swap in ProFlow's real details before launch.
  * Replace a token with the real value (e.g. phone: '(555) 000-0000') and the whole site updates:
  * call links become tel: links and the JSON-LD gains the field automatically.
  * A value counts as a placeholder while it is wrapped in square brackets.
@@ -8,29 +10,29 @@ export const SITE_URL = 'https://www.proflowplumbing.example'; // replace with t
 
 export const business = {
   name: 'ProFlow Plumbing',
-  phone: '[Phone]',
-  email: '[Email]',
-  serviceArea: '[Service area]',
+  phone: '(555) 210-4477',
+  email: 'book@proflowplumbing.com',
+  serviceArea: 'Greater Springfield',
   /** Opening hours for booked visits. */
-  hours: '[Hours]',
+  hours: 'Mon–Sat, 7am–7pm',
   /** Hours the emergency line is answered. Only write "24/7" here if it is true. */
-  emergencyHours: '[Hours]',
-  licence: '[Licence no.]',
-  insurance: '[Insurance]',
-  guarantee: '[Guarantee]',
-  responseTime: '[Response time]',
+  emergencyHours: '24/7',
+  licence: '#PL-48217',
+  insurance: '$2M liability',
+  guarantee: '1 year on every repair',
+  responseTime: '60–90 min',
   /** Year ProFlow started trading. */
-  year: '[Year]',
+  year: '2012',
   /** After-hours fee, always told to the customer before dispatch. */
-  afterHoursFee: '[to confirm]',
+  afterHoursFee: '$125',
   /** Whether the service-call fee is waived when the customer goes ahead with the repair. */
-  serviceCallWaiver: '[to confirm]',
+  serviceCallWaiver: 'yes',
   /** Exact Home Care Plan list, price and repair discount. */
-  homeCareTerms: '[to confirm]',
+  homeCareTerms: 'yearly check, heater flush, priority booking, 15% off repairs, no call-out fee',
   prices: {
-    serviceCall: '[Price]',
-    drainClear: '[Price]',
-    homeCarePlan: '[Price]',
+    serviceCall: '$89',
+    drainClear: '$149',
+    homeCarePlan: '$24',
   },
 } as const;
 

@@ -19,14 +19,14 @@ export const plans: Plan[] = [
     id: 'service-call',
     name: 'Service Call',
     price: business.prices.serviceCall,
-    items: ['Plumber visit and diagnosis', 'Written price before any work starts', 'Fee waived if you go ahead with the repair'],
+    items: ['Plumber visit and full diagnosis', 'Written price before any work starts', 'Fee waived if you go ahead with the repair'],
   },
   {
     id: 'drain-clear',
     name: 'Drain Clear',
     price: business.prices.drainClear,
-    flag: 'Blocked drain? Start here',
-    items: ['One drain cleared: sink, bath or toilet', 'Camera check of the line', '“Stays clear” guarantee period'],
+    flag: 'Most booked',
+    items: ['One drain cleared: sink, bath or toilet', 'Camera check of the line', '30-day “stays clear” guarantee'],
     problem: 'drain-cleaning',
   },
   {
@@ -34,7 +34,7 @@ export const plans: Plan[] = [
     name: 'Home Care Plan',
     price: business.prices.homeCarePlan,
     per: 'a month',
-    items: ['Yearly whole-home plumbing check', 'Water-heater flush each year', 'Priority booking', 'Discount on repairs'],
+    items: ['Yearly whole-home plumbing check', 'Water-heater flush every year', 'Priority booking + 15% off repairs', 'No call-out fee'],
   },
 ];
 
@@ -57,7 +57,7 @@ export function PricingCard({ plan, highlight = false, headingLevel = 3 }: { pla
           <li key={it}>
             <Check />
             <span>
-              {it}<em className="tbc">to confirm</em>
+              {it}
             </span>
           </li>
         ))}
