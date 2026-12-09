@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -12,7 +12,9 @@ const groups: [string, string[]][] = [
   ['motion', ['/node_modules/motion/', '/node_modules/framer-motion/', '/node_modules/motion-dom/', '/node_modules/motion-utils/', '/node_modules/lenis/']],
 ]
 
-export default defineConfig({
+// GitHub Pages serves the site from /<repo>/: the deploy workflow sets PAGES_BASE_PATH (e.g. /ProFlow-Plumbing).
+export default defineConfig(({ mode }) => ({
+  base: (loadEnv(mode, '.', '').PAGES_BASE_PATH ?? '') + '/',
   plugins: [react(), tailwindcss()],
   server: { port: 5313, strictPort: true },
   preview: { port: 5313, strictPort: true },
@@ -29,4 +31,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
