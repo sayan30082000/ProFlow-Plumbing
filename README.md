@@ -1,6 +1,8 @@
-# ProFlow Plumbing — Night Shift
+# ProFlow-Plumbing
 
-Website for ProFlow Plumbing: five pages (Home, Services, Pricing, About, Contact) plus a 404, with a 3D valve-wheel hero.
+ProFlow Plumbing – A modern, premium plumbing service website featuring immersive 3D visuals, interactive animations, responsive design, and a user-friendly experience to showcase plumbing services and drive customer inquiries.
+
+This is the **Night Shift** design. Five pages (Home, Services, Pricing, About, Contact) plus a 404, with a 3D valve-wheel hero.
 
 Built with React 19, TypeScript, Vite 6, Tailwind CSS 4, three.js / React Three Fiber, GSAP and Motion.
 
@@ -22,3 +24,7 @@ Every business fact (phone, email, hours, service area, licence, insurance, guar
 - `public/robots.txt` and `public/sitemap.xml` use `https://www.proflowplumbing.example`; swap in the real domain.
 
 Design tokens, components and motion rules are documented in `DESIGN-SYSTEM.md`.
+
+## Licence
+
+Apache License 2.0. See `LICENSE`.
