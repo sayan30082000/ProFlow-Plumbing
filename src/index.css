@@ -1564,3 +1564,8 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .fband-bloom { padding: 0.25em; margin: -0.25em;
   -webkit-mask-image: radial-gradient(min(30vw, 420px) circle at calc(var(--nx) + 0.25em) calc(var(--ny) + 0.25em), #000 0%, transparent 70%);
   mask-image: radial-gradient(min(30vw, 420px) circle at calc(var(--nx) + 0.25em) calc(var(--ny) + 0.25em), #000 0%, transparent 70%); }
+/* the tap's drips: above the photo and its grade, under the small print and the name */
+.fband-drips { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* the splash lands on the tops of the letters, so the drip layer sits in front of the name */
+.fband-drips { z-index: 1; }
+.fband-top { position: relative; z-index: 2; }
