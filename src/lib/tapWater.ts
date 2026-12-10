@@ -274,7 +274,7 @@ export function startTapWater(band: HTMLElement, canvas: HTMLCanvasElement, floo
   const tick = (now: number) => {
     raf = 0;
     if (!seen) return;
-    const dt = Math.min(40, now - last);
+    const dt = Math.max(0, Math.min(40, now - last));
     last = now;
     step(dt);
     draw();

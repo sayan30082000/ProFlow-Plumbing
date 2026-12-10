@@ -1570,9 +1570,9 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .fband-drips { z-index: 1; }
 .fband-top { position: relative; z-index: 2; }
 
-/* hero: colour from the photo follows the hand (lib/heroInk.ts), drawn soft at half size and blended as light */
-.hero-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; filter: blur(18px) saturate(1.15); opacity: 0.6; transition: opacity 600ms var(--ease-out); }
-.hero.ink-on .hero-ink { opacity: 0.95; }
-@media (max-width: 767px) { .hero-ink { opacity: 0.5; } }
+
 /* the pour runs behind the small print on narrow screens: a soft dark halo keeps it readable */
 .fband-top p { text-shadow: 0 1px 10px rgb(3 8 25 / 0.95), 0 0 2px rgb(3 8 25 / 0.8); }
+
+/* a small trail of colour follows the mouse on every page (lib/cursorInk.ts), blended as light */
+.cursor-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; mix-blend-mode: screen; filter: blur(5px); }

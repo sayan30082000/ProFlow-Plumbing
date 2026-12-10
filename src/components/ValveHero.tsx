@@ -5,7 +5,6 @@ import { hasFinePointer, hasWebGL, isSmallScreen } from '../lib/env';
 import { gsap, ScrollTrigger } from '../lib/gsap';
 import { INTRO_DONE, introCovering } from '../lib/intro';
 import { useTorch } from '../lib/torch';
-import { startHeroInk } from '../lib/heroInk';
 import { useReducedMotion } from '../hooks/useMedia';
 import { createCtrl, type ValveCtrl } from '../three/ctrl';
 import { BookButton } from './Button';
@@ -38,15 +37,7 @@ export function ValveHero() {
   const reduced = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
   const litRef = useRef<HTMLDivElement>(null);
-  const inkRef = useRef<HTMLCanvasElement>(null);
 
-  // colour from the photo follows the hand across the whole hero (lib/heroInk.ts); off with reduced motion
-  useEffect(() => {
-    const hero = heroRef.current;
-    const canvas = inkRef.current;
-    if (!hero || !canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    return startHeroInk(hero, canvas, photos.sinkBlue);
-  }, []);
   const ctrl = useRef<ValveCtrl>(createCtrl());
   const [webgl, setWebgl] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -185,7 +176,6 @@ export function ValveHero() {
           <Photo photo={photos.sinkBlue} sizes="100vw" widths={[800, 1400, 2000]} eager decorative tag={false} className="hero-photo" position="72% 40%" />
         </div>
         <div className="hero-shade" />
-        <canvas ref={inkRef} className="hero-ink" />
       </div>
 
       <div className="valve-stage" aria-hidden="true">
