@@ -135,8 +135,32 @@ export function ValveHero() {
     return () => ro.disconnect();
   }, []);
 
+  // on phones the still valve paints first and the 3D (about 230 KB of script) waits until the page is idle
+  // or the visitor touches or scrolls, so the first screen and the Book button arrive sooner on a slow connection
+  const [settled, setSettled] = useState(!mobile);
+  useEffect(() => {
+    if (settled) return;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      setSettled(true);
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const idle = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : window.setTimeout(go, 1500);
+    const opts = { once: true, passive: true } as const;
+    window.addEventListener('touchstart', go, opts);
+    window.addEventListener('scroll', go, opts);
+    return () => {
+      if (w.cancelIdleCallback) w.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      window.removeEventListener('touchstart', go);
+      window.removeEventListener('scroll', go);
+    };
+  }, [settled]);
+
   const onReady = useCallback(() => setReady(true), []);
-  const show3d = webgl && !failed && !introBusy;
+  const show3d = webgl && !failed && !introBusy && settled;
 
   return (
     <section

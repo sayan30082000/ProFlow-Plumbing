@@ -15,6 +15,8 @@ export const business = {
   serviceArea: 'Greater Springfield',
   /** Opening hours for booked visits. */
   hours: 'Mon–Sat, 7am–7pm',
+  /** The same booked-visit hours as numbers, for the footer's day line: days are 0 = Sunday … 6 = Saturday, hours in 24h. */
+  visitWindow: { days: [1, 2, 3, 4, 5, 6], open: 7, close: 19 },
   /** Hours the emergency line is answered. Only write "24/7" here if it is true. */
   emergencyHours: '24/7',
   licence: '#PL-48217',

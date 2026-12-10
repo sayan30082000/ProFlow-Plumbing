@@ -43,6 +43,61 @@ function Dial({ now }: { now: Date }) {
   );
 }
 
+const DAY_TICKS = [
+  { at: 0, t: '12am' },
+  { at: 25, t: '6am' },
+  { at: 50, t: '12pm' },
+  { at: 75, t: '6pm' },
+  { at: 100, t: '12am' },
+];
+const hourLabel = (h: number) => (h === 0 || h === 24 ? '12am' : h < 12 ? `${h}am` : h === 12 ? '12pm' : `${h - 12}pm`);
+const pc = (n: number) => `${n.toFixed(2)}%`;
+
+/** When booked visits next open, said the way a dispatcher would. */
+function visitsStatus(now: Date): { open: boolean; text: string } {
+  const { days, open, close } = business.visitWindow;
+  const d = now.getDay();
+  const h = now.getHours() + now.getMinutes() / 60;
+  const isDay = (day: number) => (days as readonly number[]).includes(day);
+  if (isDay(d) && h >= open && h < close) return { open: true, text: `Booked visits are open now, until ${hourLabel(close)}.` };
+  if (isDay(d) && h < open) return { open: false, text: `Booked visits open at ${hourLabel(open)} today.` };
+  let ahead = 1;
+  while (ahead < 7 && !isDay((d + ahead) % 7)) ahead++;
+  const when = ahead === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date(now.getTime() + ahead * 864e5));
+  return { open: false, text: `Booked visits open again ${when} at ${hourLabel(open)}.` };
+}
+
+/** The day line: a 24-hour strip with the booked-visit hours lit, the emergency line running the whole way, and a marker at now. */
+function DayLine({ now }: { now: Date }) {
+  const { open, close } = business.visitWindow;
+  const pct = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100;
+  const status = visitsStatus(now);
+  return (
+    <div className={`dayline${status.open ? ' is-open' : ''}`}>
+      <h3 className="label">Today on the line</h3>
+      <p className="dl-status">
+        {status.text} <span>The emergency line is open right now.</span>
+      </p>
+      <div className="dl-bar" aria-hidden="true">
+        <span className="dl-visits" style={{ left: pc((open / 24) * 100), width: pc(((close - open) / 24) * 100) }} />
+        <span className="dl-em" />
+        <span className="dl-now" style={{ left: pc(pct) }}>
+          <b>Now</b>
+        </span>
+      </div>
+      <div className="dl-ticks" aria-hidden="true">
+        {DAY_TICKS.map((k) => (
+          <span key={k.at} style={{ left: pc(k.at) }}>{k.t}</span>
+        ))}
+      </div>
+      <p className="dl-key" aria-hidden="true">
+        <span className="k-visits">Booked visits {hourLabel(open)}–{hourLabel(close)}</span>
+        <span className="k-em">Emergency line, all 24 hours</span>
+      </p>
+    </div>
+  );
+}
+
 /** The clock footer: the visitor's own time, large, beside the emergency line. */
 export function Footer() {
   const now = useNow();
@@ -67,6 +122,7 @@ export function Footer() {
               </span>
             </p>
           </div>
+          <DayLine now={now} />
         </section>
 
         <div className="foot">

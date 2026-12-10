@@ -1224,3 +1224,64 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   .contact-side { grid-template-columns: minmax(0, 1fr); }
   .contact-side .side-block:last-child { grid-column: auto; }
 }
+
+/* ============================================================
+   Polish pass (Dec 10, evening)
+   ============================================================ */
+
+/* footer: the day line fills the space beside the clock — a 24-hour strip with booked-visit hours lit,
+   the emergency line running the whole way, and a marker at the visitor's now */
+.f-clock { grid-template-columns: auto auto minmax(0, 1fr); }
+.dayline { align-self: center; padding-left: var(--spacing-7); border-left: 1px solid var(--color-line); min-width: 0; }
+.dayline > .label { margin-bottom: var(--spacing-3); }
+.dl-status { font-size: var(--text-md); font-weight: 600; color: var(--color-white); max-width: 46ch; margin-bottom: var(--spacing-6); text-wrap: pretty; }
+.dl-status span { color: var(--color-soft); font-weight: 400; }
+.dl-bar { position: relative; height: 44px; border-radius: var(--radius-1); background: var(--color-night); border: 1px solid var(--color-line-2); }
+.dl-visits {
+  position: absolute; top: 5px; bottom: 11px; border-radius: 3px; 
+  background: linear-gradient(90deg, rgb(4 65 207 / 0.38), rgb(4 65 207 / 0.62)); border: 1px solid rgb(4 65 207 / 0.9);
+  transition: background var(--duration-fade) ease, box-shadow var(--duration-fade) ease;
+}
+.dayline.is-open .dl-visits { background: linear-gradient(90deg, rgb(4 65 207 / 0.7), rgb(4 65 207 / 0.95)); box-shadow: 0 0 24px -6px rgb(4 65 207 / 0.9); }
+.dl-em { position: absolute; left: 5px; right: 5px; bottom: 4px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-cyan), rgb(2 219 242 / 0.55), var(--color-cyan)); box-shadow: 0 0 10px rgb(2 219 242 / 0.55); }
+.dl-now { position: absolute; top: -9px; bottom: -9px; width: 2px; margin-left: -1px; background: var(--color-white); border-radius: 2px; box-shadow: 0 0 12px rgb(255 255 255 / 0.6); transition: left 1s linear; }
+.dl-now::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--color-cyan); box-shadow: 0 0 0 3px var(--color-panel), 0 0 14px var(--color-cyan); }
+.dl-now b { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-family: var(--font-head); font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-white); }
+.dl-ticks { position: relative; height: 20px; margin-top: var(--spacing-3); font-size: var(--text-xs); color: var(--color-soft); font-variant-numeric: tabular-nums; }
+.dl-ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+.dl-ticks span:first-child { transform: none; }
+.dl-ticks span:last-child { transform: translateX(-100%); }
+.dl-key { display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-5); margin-top: var(--spacing-3); font-size: var(--text-xs); color: var(--color-soft); }
+.dl-key span { display: inline-flex; align-items: center; gap: var(--spacing-2); }
+.dl-key span::before { content: ""; width: 14px; height: 8px; border-radius: 2px; }
+.k-visits::before { background: rgb(4 65 207 / 0.85); border: 1px solid #0441cf; }
+.k-em::before { height: 3px !important; background: var(--color-cyan); box-shadow: 0 0 6px var(--color-cyan); }
+@media (prefers-reduced-motion: reduce) { .dl-now { transition: none; } }
+@media (max-width: 1180px) {
+  .f-clock { grid-template-columns: auto minmax(0, 1fr); }
+  .dayline { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: var(--spacing-6); border-top: 1px solid var(--color-line); }
+}
+@media (max-width: 767px) {
+  .f-clock { grid-template-columns: 1fr; }
+
+}
+
+/* footer links: 44px rows are for fingers; with a mouse they can sit closer, in step with the other columns */
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+  .f-col ul a { min-height: 30px; }
+}
+
+/* FAQ headings get a wider column, so "Money questions, straight answers." reads in two lines, not four */
+@media (min-width: 1025px) {
+  .faq-intro { grid-column: 1 / span 5; padding-right: var(--spacing-5); }
+  .faq-intro h2 { font-size: clamp(2rem, min(3.6vw, 6svh), 3.25rem); }
+}
+
+/* landscape tablets: the Emergency Line panel sits beside the copy, as on desktop, so the hero is one screen */
+@media (min-width: 900px) and (max-width: 1024px) {
+  .hero-in { align-items: end; }
+  .hero-copy { grid-column: 1 / span 7; }
+  .status { grid-column: 8 / span 5; grid-row: 1; padding: var(--spacing-4); }
+  .hero h1 { font-size: clamp(3rem, 8vw, 5rem); }
+  .hero { min-height: calc(100svh - var(--spacing-head) - 41px); }
+}
