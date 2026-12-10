@@ -48,7 +48,11 @@ export default function Home() {
               <CallLink className="card-call" />
             </li>
             {rest.map((s) => (
-              <li className="card" key={s.slug}>
+              <li className="card card--photo" key={s.slug}>
+                <Photo photo={s.photo} sizes="(max-width: 767px) 100vw, (max-width: 1179px) 33vw, 22vw" widths={[480, 800]} className="card-photo" decorative />
+                <span className="card-go" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" focusable="false"><path d="M5 10h10M11 5l5 5-5 5" /></svg>
+                </span>
                 <ServiceIcon name={s.icon} />
                 <h3><Link className="card-link" to={`/services#${s.slug}`}>{s.name}</Link></h3>
                 <p>{s.short}</p>
@@ -95,6 +99,7 @@ export default function Home() {
             <p className="label">Reviews</p>
             <h2 id="reviews-title"><Kinetic text="After the water’s off." /></h2>
             <p>What customers told us once the job was done and the water was running again.</p>
+            <p className="rev-note">Sample reviews for the design demo.</p>
           </div>
           <div className="rev-list">
             <Review name="Maria G." job="Water heater" area="Sunday call-out" quote="Water heater died on a Sunday. They had hot water back on by the afternoon and told me the price before touching anything." />

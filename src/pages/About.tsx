@@ -99,6 +99,7 @@ export default function About() {
             <p className="label label--led"><Led />Reviews</p>
             <h2 id="reviews-title"><Kinetic text="In customers’ words." /></h2>
             <p>Three more from the job sheets: a midnight burst, an old house, a new kitchen.</p>
+            <p className="rev-note">Sample reviews for the design demo.</p>
           </div>
           <div className="rev-list">
             <Review name="Tom H." job="Emergency repair" area="12:40am" quote="Pipe split in the laundry just after midnight. They talked me through the shut-off on the phone and had someone at the door within the hour." />
