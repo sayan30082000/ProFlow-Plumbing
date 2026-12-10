@@ -16,14 +16,19 @@ npm run dev      # http://localhost:5313
 npm run build    # production build in dist/
 ```
 
-## Filling in the real details
+## Sample details (replace before a real launch)
 
-Every business fact (phone, email, hours, service area, licence, insurance, guarantee, prices, response time) lives in one file: `src/content/business.ts`. Each value is a placeholder token such as `[Phone]` until you replace it. Tokens show on the site as dashed cyan chips; real values show as plain text, and the call links become `tel:` links automatically.
+The site is a design-capstone demo, so its business details are **sample data**: the brief's values plus typical 2026 US figures. The footer says so.
 
-- Reviews are empty slots until real, permitted reviews are added.
-- Photos are placeholders from Unsplash (`src/content/photos.ts`), each tagged "Placeholder photo".
+- Phone, email, hours, service area, licence, insurance, guarantee, arrival time, after-hours fee and plan prices: `src/content/business.ts`.
+- The "Common jobs" rate card on `/pricing` and the starting price/time on each service card: `src/content/prices.ts`.
+- Reviews (Home and About) are sample reviews from the brief; swap in real ones, used with permission.
+- Photos are Unsplash images (`src/content/photos.ts`).
 - The booking form on `/contact` is a preview and does not send anything yet.
 - `public/robots.txt` and `public/sitemap.xml` use `https://www.proflowplumbing.example`; swap in the real domain.
+- Once the details are real, remove the sample-data line from `src/components/Footer.tsx`.
+
+A value wrapped in square brackets (e.g. `[Phone]`) still renders as a dashed placeholder chip, so any detail can be blanked out again the same way.
 
 ## Publishing
 
