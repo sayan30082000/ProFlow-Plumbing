@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { business } from '../content/business';
 import { two, useNow } from '../lib/clock';
 import { MorphMark } from './MorphMark';
@@ -98,12 +98,10 @@ function DayLine({ now }: { now: Date }) {
   );
 }
 
-/** The clock footer: the visitor's own time, large, beside the emergency line. */
-export function Footer() {
+/** The clock: the visitor's own time, large, beside the emergency line and the day line. Home page only. */
+function FooterClock() {
   const now = useNow();
   return (
-    <footer className="site-footer">
-      <div className="wrap">
         <section className="f-clock" aria-labelledby="f-clock-title">
           <Dial now={now} />
           <div className="f-clock-read">
@@ -123,6 +121,16 @@ export function Footer() {
           </div>
           <DayLine now={now} />
         </section>
+  );
+}
+
+/** The footer: the clock on the Home page, then the brand, links, hours, area and the legal note on every page. */
+export function Footer() {
+  const { pathname } = useLocation();
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        {pathname === '/' && <FooterClock />}
 
         <div className="foot">
           <div className="f-brand">
