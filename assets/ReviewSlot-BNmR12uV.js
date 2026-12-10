@@ -1,1 +1,0 @@
-import{j as s}from"./react-BLG8eELP.js";function c({quote:r,name:n,job:i,area:e}){return s.jsxs("figure",{className:"rev",children:[s.jsx("blockquote",{children:s.jsx("p",{children:r})}),s.jsxs("figcaption",{children:[s.jsx("span",{children:n}),s.jsx("span",{className:"label",children:i}),e&&s.jsx("span",{className:"rev-area",children:e})]})]})}export{c as R};
