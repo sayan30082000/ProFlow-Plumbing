@@ -112,11 +112,13 @@ export default function Contact() {
       <section className="sec page-top" aria-labelledby="page-title">
         <div className="wrap contact">
           <div className="contact-main">
-            <p className="label">Contact</p>
-            <h1 id="page-title"><Kinetic text="Book a plumber." /></h1>
-            <p className="lede">
-              Fill in the ticket and we call you back to confirm. If water is coming through right now, call instead: <CallLink />
-            </p>
+            <div className="contact-head">
+              <p className="label">Contact</p>
+              <h1 id="page-title"><Kinetic text="Book a plumber." /></h1>
+              <p className="lede">
+                Fill in the ticket and we call you back to confirm. If water is coming through right now, call instead: <CallLink />
+              </p>
+            </div>
 
             <div className="console">
               <div className="console-bar">
@@ -166,17 +168,29 @@ export default function Contact() {
                     </Field>
                   </div>
 
-                  <Field id="f-problem" label="What’s the problem?" error={errors.problem}>
-                    {(a) => (
-                      <div className="select">
-                        <select {...a} name="problem" value={v.problem} onChange={(e) => set('problem')(e.target.value)}>
-                          <option value="">Choose one</option>
-                          {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
-                          <option value="other">Something else</option>
-                        </select>
-                      </div>
-                    )}
-                  </Field>
+                  <div className="grid-2">
+                    <Field id="f-problem" label="What’s the problem?" error={errors.problem}>
+                      {(a) => (
+                        <div className="select">
+                          <select {...a} name="problem" value={v.problem} onChange={(e) => set('problem')(e.target.value)}>
+                            <option value="">Choose one</option>
+                            {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+                            <option value="other">Something else</option>
+                          </select>
+                        </div>
+                      )}
+                    </Field>
+                    <Field id="f-time" label="Preferred time" error={errors.time}>
+                      {(a) => (
+                        <div className="select">
+                          <select {...a} name="time" value={v.time} onChange={(e) => set('time')(e.target.value)}>
+                            <option value="">Choose a time</option>
+                            {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
+                          </select>
+                        </div>
+                      )}
+                    </Field>
+                  </div>
 
                   <fieldset className={`field urgency${errors.urgency ? ' has-error' : ''}`} aria-describedby={errors.urgency ? 'f-urgency-err' : undefined}>
                     <legend>How urgent is it?</legend>
@@ -209,17 +223,6 @@ export default function Contact() {
                     </p>
                   )}
 
-                  <Field id="f-time" label="Preferred time" error={errors.time}>
-                    {(a) => (
-                      <div className="select">
-                        <select {...a} name="time" value={v.time} onChange={(e) => set('time')(e.target.value)}>
-                          <option value="">Choose a time</option>
-                          {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
-                        </select>
-                      </div>
-                    )}
-                  </Field>
-
                   <Field id="f-details" label="What’s happening?" optional hint="A sentence or two is plenty: where it is, what you can see or hear." error={errors.details}>
                     {(a) => <textarea {...a} name="details" rows={4} value={v.details} onChange={(e) => set('details')(e.target.value)} />}
                   </Field>
@@ -241,7 +244,7 @@ export default function Contact() {
               <p>Booked visits: <Ph>{business.hours}</Ph></p>
               <p>Email: <Ph>{business.email}</Ph></p>
             </div>
-            <div className="side-block">
+            <div className="side-block side-block--map">
               <h2 className="label">Where we work</h2>
               <div className="map-ph" role="img" aria-label={`Map placeholder for the service area: ${business.serviceArea}`}>
                 <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
