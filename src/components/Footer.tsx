@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { business } from '../content/business';
 import { two, useNow } from '../lib/clock';
+import { FooterBand } from './FooterBand';
 import { MorphMark } from './MorphMark';
 import { Led } from './Led';
 import { NAV } from './nav';
@@ -101,7 +102,6 @@ function DayLine({ now }: { now: Date }) {
 /** The clock footer: the visitor's own time, large, beside the emergency line. */
 export function Footer() {
   const now = useNow();
-  const year = now.getFullYear();
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -151,17 +151,9 @@ export function Footer() {
             <p>Licence <Ph>{business.licence}</Ph></p>
             <p>Insurance <Ph>{business.insurance}</Ph></p>
           </div>
-          <div className="f-legal">
-            <p>
-              ProFlow Plumbing is a licensed and insured plumbing contractor (Licence <Ph after=").">{business.licence}</Ph> Prices shown
-              are starting rates for standard residential jobs. Your final price is quoted on-site and agreed in writing before
-              any work begins. Emergency visits outside normal hours may carry an after-hours fee of <Ph after=",">{business.afterHoursFee}</Ph>{' '}
-              which we always tell you before dispatch.
-            </p>
-            <p>© {year} ProFlow Plumbing. Design capstone demo: names, numbers, prices and reviews are sample data.</p>
-          </div>
         </div>
       </div>
+      <FooterBand />
     </footer>
   );
 }
