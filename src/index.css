@@ -1423,3 +1423,69 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   .jobs-box .chips-sum { order: 0; }
   .chips-sum { white-space: nowrap; width: auto; margin-left: var(--spacing-2); }
 }
+
+/* ============================================================
+   Zoom-through photo frames (services): each service has three photos; the front one drifts towards you,
+   then rushes past the camera as the next rises out of the distance. Changing service flies through too.
+   ============================================================ */
+.zt { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.zt-layer { position: absolute; inset: 0; opacity: 0; transform: scale(0.8); filter: blur(6px); will-change: transform, opacity;
+  transition: transform 1200ms var(--ease-in-out), opacity 900ms var(--ease-in-out), filter 1200ms var(--ease-in-out); }
+.zt-layer[data-z="on"] { opacity: 1; transform: scale(1); filter: none; z-index: 1; }
+.zt-layer[data-z="past"] { opacity: 0; transform: scale(1.75); filter: blur(3px); z-index: 2; transition-duration: 1200ms, 700ms, 1200ms; }
+.zt-layer .photo { position: absolute; inset: 0; margin: 0; border-radius: 0; }
+.zt-layer img { width: 100%; height: 100%; object-fit: cover; }
+.zt-dots { position: absolute; z-index: 3; top: var(--spacing-3); right: var(--spacing-3); display: flex; gap: 4px; padding: 6px 8px; border-radius: 999px; background: rgb(5 11 30 / 0.55); backdrop-filter: blur(6px); }
+.zt-dots i { position: relative; display: block; width: 8px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.35); overflow: hidden; transition: width var(--duration-move) var(--ease-out); }
+.zt-dots i[data-on] { width: 22px; }
+.zt-dots i[data-on]::after { content: ""; position: absolute; inset: 0; background: var(--color-cyan); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .zt-layer[data-z="on"] img { animation: zt-drift 3600ms linear both; }
+  @keyframes zt-drift { from { transform: scale(1); } to { transform: scale(1.1); } }
+  .zt-dots i[data-on]::after { animation: zt-fill 3000ms linear both; }
+  @keyframes zt-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .zt:hover .zt-dots i[data-on]::after, .zt:hover .zt-layer[data-z="on"] img { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .zt-layer { transition: opacity var(--duration-fade) linear; transform: none !important; filter: none !important; } }
+
+/* services stage: changing service is a fly-through as well (passed services rush by, the next rises up) */
+.sc-shot { transform: scale(0.82); transition: opacity 800ms var(--ease-in-out), transform 1100ms var(--ease-in-out); }
+.sc-shot[data-on] { transform: none; z-index: 1; }
+.sc-shot[data-past] { transform: scale(1.6); z-index: 2; transition-duration: 600ms, 1100ms; }
+.sc-shot .zt { z-index: 0; }
+.sc-shot::after { z-index: 1; }
+.sc-chip { z-index: 4; }
+
+/* phone and short-screen board: the photo slot becomes a frame */
+.sheet-photo { position: relative; overflow: hidden; background: var(--color-panel); }
+
+/* opening title, particle version: the droplet canvas sits over the grid; the crisp logo and letters wait
+   (laid out, invisible, so the droplets can aim at them) and fade in as the droplets land */
+.intro-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.intro-panel.pt .intro-in { z-index: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-panel.pt .intro-mark, .intro-panel.pt .intro-ch, .intro-panel.pt .intro-line, .intro-panel.pt .intro-tag { animation: none; opacity: 0; }
+  .intro-panel.pt.landed .intro-mark, .intro-panel.pt.landed .intro-ch { opacity: 1; animation: intro-solid 520ms var(--ease-out) both; }
+  .intro-panel.pt.landed .intro-line { opacity: 1; animation: intro-line 600ms var(--ease-in-out) 250ms both; }
+  .intro-panel.pt.landed .intro-tag { opacity: 1; animation: rise-in 600ms var(--ease-out) 480ms both; }
+  @keyframes intro-solid { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+  .intro-panel.pt.is-out .intro-fx { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-panel.pt.landed .intro-mark { animation-name: intro-solid-mark; }
+  @keyframes intro-solid-mark { from { opacity: 0; filter: blur(6px) drop-shadow(0 0 24px rgb(4 65 207 / 0.6)); } to { opacity: 1; filter: drop-shadow(0 0 24px rgb(4 65 207 / 0.6)); } }
+}
+
+/* footer logo: the drop that morphs into a cog and a nut and back (MorphMark.tsx) */
+.brand--morph { gap: var(--spacing-4); }
+.morph-mark { width: 72px; height: 72px; flex: none; overflow: visible; filter: drop-shadow(0 0 18px rgb(4 65 207 / 0.55)) drop-shadow(0 0 2px rgb(2 219 242 / 0.5)); }
+.brand--morph span { font-size: var(--text-2xl); }
+@media (max-width: 767px) { .morph-mark { width: 60px; height: 60px; } .brand--morph span { font-size: var(--text-xl); } }
+@media (hover: hover) and (pointer: fine) {
+  .brand--morph .morph-mark { transition: transform var(--duration-move) var(--ease-out); }
+  .brand--morph:hover .morph-mark { transform: scale(1.06); }
+}
+.brand--morph .mm-name { display: flex; flex-direction: column; font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 0.92; letter-spacing: 0.03em; }
+.brand--morph .mm-name span { font-size: inherit; line-height: inherit; }
+.brand--morph .mm-2 { color: var(--color-cyan); }
+@media (max-width: 767px) { .brand--morph .mm-name { font-size: 1.75rem; } }

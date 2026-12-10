@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { business } from '../content/business';
 import { two, useNow } from '../lib/clock';
-import { Brand } from './Brand';
+import { MorphMark } from './MorphMark';
 import { Led } from './Led';
 import { NAV } from './nav';
 import { Ph } from './Ph';
@@ -127,7 +127,7 @@ export function Footer() {
 
         <div className="foot">
           <div className="f-brand">
-            <Brand />
+            <MorphMark />
             <p>Emergency repairs, drains, leaks, water heaters, repiping and fixtures. The price is agreed in writing before any work begins.</p>
           </div>
           <nav className="f-col" aria-label="Footer">

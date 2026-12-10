@@ -15,6 +15,8 @@ export interface Service {
   meanwhile?: string;
   icon: IconName;
   photo: Photo;
+  /** two more photos of the same job, for the zoom-through frame */
+  more: [Photo, Photo];
 }
 
 export const services: Service[] = [
@@ -36,6 +38,7 @@ export const services: Service[] = [
     meanwhile: 'Turn off the water at the main stop valve, usually under the kitchen sink or where the supply enters the house. Switch off electrics near the leak if it is safe to reach the board.',
     icon: 'emergency',
     photo: photos.tapDark,
+    more: [photos.wallFlow, photos.brassDrip],
   },
   {
     slug: 'drain-cleaning',
@@ -54,6 +57,7 @@ export const services: Service[] = [
     ],
     icon: 'drain',
     photo: photos.sinkBlue2,
+    more: [photos.bathDrain, photos.wetDrain],
   },
   {
     slug: 'leak-detection',
@@ -72,6 +76,7 @@ export const services: Service[] = [
     ],
     icon: 'leak',
     photo: photos.copperWall,
+    more: [photos.rustyDrip, photos.brassTapDrops],
   },
   {
     slug: 'water-heaters',
@@ -90,6 +95,7 @@ export const services: Service[] = [
     ],
     icon: 'heater',
     photo: photos.heaterWrench,
+    more: [photos.heaterOutside, photos.valveRoom],
   },
   {
     slug: 'pipe-repair',
@@ -108,6 +114,7 @@ export const services: Service[] = [
     ],
     icon: 'pipe',
     photo: photos.roughIn,
+    more: [photos.openWall, photos.brickPipes],
   },
   {
     slug: 'fixtures',
@@ -126,6 +133,7 @@ export const services: Service[] = [
     ],
     icon: 'fixture',
     photo: photos.bathroomPro,
+    more: [photos.bronzeSink, photos.chromeTap],
   },
 ];
 

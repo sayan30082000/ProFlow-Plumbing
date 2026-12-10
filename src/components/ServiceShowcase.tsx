@@ -4,7 +4,7 @@ import { serviceFrom } from '../content/prices';
 import { services } from '../content/services';
 import { gsap, ScrollTrigger } from '../lib/gsap';
 import { Check, ServiceIcon } from './Icons';
-import { Photo } from './Photo';
+import { ZoomThrough } from './ZoomThrough';
 
 /** Wide, tall-enough screens with motion on get the pinned stage; everything else keeps the long board. */
 export const SHOWCASE_QUERY = '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
@@ -15,7 +15,7 @@ const n = services.length;
 /**
  * Services as one pinned stage. On the left, the index of six services with their starting price, a cyan
  * pointer that glides to the one you are on, and that service's photo underneath (cross-fading, easing back
- * from a slow zoom as you scroll). On the right, that service's job sheet. Scrolling moves to the next service
+ * through to the next as you scroll; each service's three photos fly past in turn while you read it). On the right, that service's job sheet. Scrolling moves to the next service
  * and settles on it; the index links jump straight to one. Each service keeps its #id, so links from the home
  * page and the rate card land on the right one.
  */
@@ -29,7 +29,6 @@ export function ServiceShowcase({ onTooTight }: { onTooTight: () => void }) {
     const rail = sec.querySelector<HTMLElement>('.sc-rail i')!;
     const links = Array.from(sec.querySelectorAll<HTMLElement>('.sc-index a'));
     const shots = Array.from(sec.querySelectorAll<HTMLElement>('.sc-shot'));
-    const imgs = shots.map((s) => s.querySelector<HTMLElement>('img'));
     const sheets = Array.from(sec.querySelectorAll<HTMLElement>('.sc-sheet'));
     const right = sec.querySelector<HTMLElement>('.sc-right')!;
     let stageTop = 0;
@@ -63,7 +62,12 @@ export function ServiceShowcase({ onTooTight }: { onTooTight: () => void }) {
       cur = i;
       index.style.setProperty('--at', String(i));
       links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      shots.forEach((s, k) => s.toggleAttribute('data-on', k === i));
+      // the frame flies through: services you have passed rush past the camera, the next ones wait in the distance
+      shots.forEach((s, k) => {
+        s.toggleAttribute('data-on', k === i);
+        s.toggleAttribute('data-past', k < i);
+        s.toggleAttribute('data-zt-off', k !== i);
+      });
       sheets.forEach((s, k) => {
         s.toggleAttribute('data-on', k === i);
         s.inert = k !== i;
@@ -74,12 +78,6 @@ export function ServiceShowcase({ onTooTight }: { onTooTight: () => void }) {
       const f = p * (n - 1);
       show(Math.round(f));
       rail.style.transform = `scaleY(${p})`;
-      // each photo eases back from a slight zoom while you read its service
-      imgs.forEach((img, k) => {
-        if (!img) return;
-        const d = Math.min(0.5, Math.max(-0.5, f - k));
-        img.style.transform = `scale(${(1 + 0.09 * (0.5 - d)).toFixed(4)})`;
-      });
     };
 
     const state = { p: 0 };
@@ -141,8 +139,8 @@ export function ServiceShowcase({ onTooTight }: { onTooTight: () => void }) {
             </nav>
             <div className="sc-frame">
               {services.map((s, i) => (
-                <div className="sc-shot" key={s.slug} data-on={i === 0 ? '' : undefined}>
-                  <Photo photo={s.photo} sizes="(max-width: 1279px) 42vw, 540px" widths={[640, 1000]} eager={i === 0} />
+                <div className="sc-shot" key={s.slug} data-on={i === 0 ? '' : undefined} data-zt-off={i === 0 ? undefined : ''}>
+                  <ZoomThrough photos={[s.photo, ...s.more]} sizes="(max-width: 1279px) 42vw, 540px" widths={[640, 1000]} eager={i === 0} />
                   <p className="sc-chip"><ServiceIcon name={s.icon} />{serviceFrom[s.slug]?.time}</p>
                 </div>
               ))}

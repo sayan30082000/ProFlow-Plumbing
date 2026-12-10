@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { services } from '../content/services';
 import { ClosingCta } from '../components/ClosingCta';
 import { Check, ServiceIcon } from '../components/Icons';
-import { Photo } from '../components/Photo';
+import { ZoomThrough } from '../components/ZoomThrough';
 import { ReviewStage } from '../components/ReviewStage';
 import { SHOWCASE_QUERY, ServiceShowcase } from '../components/ServiceShowcase';
 import { useMediaQuery } from '../hooks/useMedia';
@@ -80,13 +80,9 @@ export default function Services() {
                       <p className="sheet-short">{s.short}</p>
                     </div>
                   </header>
-                  <Photo
-                    photo={s.photo}
-                    sizes="(max-width: 1023px) 100vw, 60vw"
-                    widths={[640, 1000, 1400]}
-                    className="sheet-photo"
-                    eager={i === 0}
-                  />
+                  <div className="sheet-photo">
+                    <ZoomThrough photos={[s.photo, ...s.more]} sizes="(max-width: 1023px) 100vw, 60vw" widths={[640, 1000, 1400]} eager={i === 0} />
+                  </div>
                   <div className="sheet-cols">
                     <div>
                       <h3 className="label">Typical signs</h3>

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { startIntroParticles } from '../lib/introParticles';
 import { INTRO_DONE } from '../lib/intro';
 
 const KEY = 'pf-intro-seen';
@@ -12,14 +13,66 @@ function firstVisit() {
   }
 }
 
+const particles0 = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /**
- * The opening title, once per visit: on a night-blue field the logo lands, then "ProFlow Plumbing" zooms in
- * letter by letter (first to last), a cyan line runs under it, and the whole panel lifts away to the page.
+ * The opening title, once per visit: on a night-blue field, droplets pour in from a stream along the bottom
+ * and swirl together into the logo and "ProFlow Plumbing" (lib/introParticles.ts); the crisp title lands over
+ * them, a cyan line runs under it, and the whole panel lifts away as the droplets burst upward.
  * It plays by itself (no scrolling needed); a click, tap or key skips it. While it plays, the hero's own
  * entrance waits (html.intro pauses it) so the page arrives fresh as the panel lifts.
  */
 export function SiteIntro() {
   const [phase, setPhase] = useState<'in' | 'out' | 'off'>(() => (firstVisit() ? 'in' : 'off'));
+  const [particles] = useState(() => !reduced());
+  // pt: droplets flying, crisp title hidden · landed: crisp title fades in over them · plain: the letter-zoom title
+  const [mode, setMode] = useState<'pt' | 'landed' | 'plain'>(() => (particles0() ? 'pt' : 'plain'));
+  const panelRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fx = useRef<ReturnType<typeof startIntroParticles>>(null);
+
+  // droplets: wait for the title font and the logo so the targets are measured right, but never past 700ms
+  useEffect(() => {
+    if (phase !== 'in' || !particles) return;
+    const panel = panelRef.current;
+    const canvas = canvasRef.current;
+    if (!panel || !canvas) return;
+    let live = true;
+    const mark = panel.querySelector<HTMLImageElement>('.intro-mark');
+    const ready = Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      mark && !mark.complete ? new Promise((r) => { mark.onload = r; mark.onerror = r; }) : Promise.resolve(),
+    ]);
+    const timers: number[] = [];
+    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
+    Promise.race([ready, new Promise((r) => setTimeout(r, 700))]).then(() => {
+      if (!live) return;
+      fx.current = startIntroParticles(panel, canvas);
+      if (!fx.current) {
+        // nothing to aim at: the plain title plays instead, on its own clock
+        setMode('plain');
+        later(2700, () => setPhase('out'));
+        return;
+      }
+      const land = fx.current.landsIn;
+      later(land - 120, () => setMode('landed'));
+      later(land + 250, () => fx.current?.settle());
+      later(land + 1000, () => setPhase('out'));
+    });
+    return () => {
+      live = false;
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [phase, particles]);
+
+  useEffect(() => {
+    if (phase === 'out') fx.current?.burst();
+    if (phase === 'off') {
+      fx.current?.stop();
+      fx.current = null;
+    }
+  }, [phase]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -28,7 +81,7 @@ export function SiteIntro() {
       const prev = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const t = window.setTimeout(() => setPhase('out'), reduce ? 1000 : 2700);
+      const t = window.setTimeout(() => setPhase('out'), reduce ? 1000 : particles ? 6000 : 2700 /* with droplets, their landing sets the clock; this is only a safety net */);
       const skip = () => setPhase('out');
       window.addEventListener('pointerdown', skip);
       window.addEventListener('keydown', skip);
@@ -57,8 +110,9 @@ export function SiteIntro() {
   if (phase === 'off') return null;
   let n = 0;
   return (
-    <div className={`intro-panel${phase === 'out' ? ' is-out' : ''}`} aria-hidden="true">
+    <div ref={panelRef} className={`intro-panel${mode === 'plain' ? '' : ' pt'}${mode === 'landed' ? ' landed' : ''}${phase === 'out' ? ' is-out' : ''}`} aria-hidden="true">
       <div className="intro-grid" />
+      {particles && <canvas ref={canvasRef} className="intro-fx" />}
       <div className="intro-in">
         <img className="intro-mark" src={`${import.meta.env.BASE_URL}brand/proflow-mark.png`} alt="" width="593" height="829" />
         <p className="intro-name">
