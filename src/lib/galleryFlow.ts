@@ -7,7 +7,7 @@ export const FLOW_SETS = 3;
 
 /**
  * The About photo strip: a full-width row that flows left to right by itself, faster while you scroll.
- * The photo nearest the middle of the screen sits largest, and every picture zooms with the scroll:
+ * Every photo sits in the same size frame, and every picture zooms with the scroll:
  * out as the strip comes up the screen, gently back in as it leaves. Paused while off screen.
  * With reduced motion it stays a plain row you can swipe.
  */
@@ -22,10 +22,8 @@ export function useFlowStrip(ref: RefObject<HTMLElement | null>) {
     const cards = Array.from(track.querySelectorAll<HTMLElement>('.flow-card'));
     const imgs = cards.map((c) => c.querySelector<HTMLElement>('img'));
     let setW = 0;
-    let base: { left: number; w: number }[] = [];
     const measure = () => {
       setW = track.scrollWidth / FLOW_SETS;
-      base = cards.map((c) => ({ left: c.offsetLeft, w: c.offsetWidth }));
     };
     measure();
 
@@ -44,16 +42,6 @@ export function useFlowStrip(ref: RefObject<HTMLElement | null>) {
       lastY = y;
       const shift = setW ? (((x % setW) + setW) % setW) - setW : 0;
       track.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
-
-      // the photo nearest the middle sits largest
-      const vw = flow.clientWidth;
-      cards.forEach((c, i) => {
-        const b = base[i];
-        if (!b) return;
-        const cx = b.left + b.w / 2 + shift;
-        const d = Math.min(1.2, Math.abs(cx - vw / 2) / (vw / 2));
-        c.style.transform = `scale(${(1 - 0.12 * d).toFixed(4)})`;
-      });
 
       // scroll zoom: p is 0 as the strip enters at the bottom and 1 as it leaves at the top
       const r = flow.getBoundingClientRect();
@@ -83,7 +71,6 @@ export function useFlowStrip(ref: RefObject<HTMLElement | null>) {
       cancelAnimationFrame(raf);
       flow.classList.remove('is-live');
       track.style.removeProperty('transform');
-      cards.forEach((c) => c.style.removeProperty('transform'));
       imgs.forEach((img) => img?.style.removeProperty('transform'));
     };
   }, [ref]);

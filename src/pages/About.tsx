@@ -9,7 +9,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { Kinetic } from '../components/Kinetic';
 import { FLOW_SETS, useFlowStrip } from '../lib/galleryFlow';
-import { useRef, type CSSProperties } from 'react';
+import { useRef } from 'react';
 
 const STRIP = [photos.sinkBlue3, photos.gloves, photos.redValve, photos.wrenches];
 
@@ -84,7 +84,7 @@ export default function About() {
           <div className="flow-track">
             {Array.from({ length: FLOW_SETS }, (_, set) =>
               STRIP.map((ph, i) => (
-                <div className="flow-card" key={`${set}-${i}`} style={{ '--ar': Math.min(1.6, Math.max(0.72, ph.w / ph.h)).toFixed(3) } as CSSProperties} aria-hidden={set > 0 || undefined}>
+                <div className="flow-card" key={`${set}-${i}`} aria-hidden={set > 0 || undefined}>
                   <Photo photo={ph} sizes="(max-width: 767px) 80vw, 40vw" widths={[480, 800, 1200]} decorative={set > 0} />
                 </div>
               )),
