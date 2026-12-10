@@ -1,9 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { business, telHref } from '../content/business';
-import { photos } from '../content/photos';
-import { startTapDrips } from '../lib/tapDrips';
-import { Photo } from './Photo';
+import { startTapWater } from '../lib/tapWater';
 import { Ph } from './Ph';
 
 /**
@@ -11,8 +9,8 @@ import { Ph } from './Ph';
  * actions in the top-left, and "ProFlow Plumbing" set huge across the bottom edge. The name catches light:
  * a soft lamp follows the pointer (eased, so it glides rather than jumps), brightening the letters under it
  * with a white core and a cyan halo, and warming the photo behind. Without a mouse the lamp drifts slowly
- * across the name by itself; with reduced motion it rests in the middle. Water drips from the tap in the
- * photo and splashes on the name (lib/tapDrips.ts); with reduced motion the drops stay off.
+ * across the name by itself; with reduced motion it rests in the middle. The tap in the photo runs: a live
+ * stream pours, bursts and splashes on the name, and its mist floats above it (lib/tapWater.ts).
  */
 export function FooterBand() {
   const band = useRef<HTMLElement>(null);
@@ -23,8 +21,8 @@ export function FooterBand() {
     const host = band.current;
     const canvas = drips.current;
     const floor = name.current?.parentElement;
-    if (!host || !canvas || !floor || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    return startTapDrips(host, canvas, floor);
+    if (!host || !canvas || !floor) return;
+    return startTapWater(host, canvas, floor, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
   // the name always spans the full width: scale the type to the band, whatever the screen
@@ -125,7 +123,10 @@ export function FooterBand() {
   const year = new Date().getFullYear();
   return (
     <section className="fband" ref={band} aria-label="ProFlow Plumbing">
-      <Photo photo={photos.tapDark} sizes="100vw" widths={[800, 1400, 2000]} className="fband-photo" decorative position="62% 30%" />
+      {/* the tap photo with its running water painted out: the stream is drawn live on top */}
+      <figure className="photo fband-photo">
+        <img src={`${import.meta.env.BASE_URL}footer/tap-night.jpg`} alt="" width="2000" height="1333" loading="lazy" decoding="async" style={{ objectPosition: '62% 30%' }} />
+      </figure>
       <span className="fband-lamp" aria-hidden="true" />
       <canvas className="fband-drips" ref={drips} aria-hidden="true" />
       <div className="fband-top">
