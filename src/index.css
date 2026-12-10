@@ -1490,4 +1490,5 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .brand--morph .mm-2 { color: var(--color-cyan); }
 @media (max-width: 767px) { .brand--morph .mm-name { font-size: 1.75rem; } }
 
-
+/* a small trail of colour follows the mouse on every page (lib/cursorInk.ts), blended as light */
+.cursor-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; mix-blend-mode: screen; filter: blur(5px); }

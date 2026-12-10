@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SiteIntro } from './components/SiteIntro';
 import { useSiteMotion } from './lib/reveal';
+import { startCursorInk } from './lib/cursorInk';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -42,6 +43,13 @@ export default function App() {
   const reduce = useReducedMotion();
   const navigated = useArrival(location.pathname, location.hash);
   useSiteMotion();
+
+  // a small trail of colour follows the mouse on every page while it moves, and rests when the mouse is still
+  // (lib/cursorInk.ts); mouse only, off with reduced motion
+  useEffect(() => {
+    if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    return startCursorInk();
+  }, [reduce]);
 
   return (
     <>
