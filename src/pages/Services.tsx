@@ -4,6 +4,7 @@ import { services } from '../content/services';
 import { ClosingCta } from '../components/ClosingCta';
 import { Check, ServiceIcon } from '../components/Icons';
 import { Photo } from '../components/Photo';
+import { ReviewStage } from '../components/ReviewStage';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 
@@ -110,6 +111,7 @@ export default function Services() {
           </div>
         </div>
       </section>
+      <ReviewStage />
       <ClosingCta title="Not sure which line it is? Call and describe it." />
     </>
   );

@@ -90,10 +90,9 @@ export function MobileMenu({ open, onClose, toggle }: Props) {
         >
           <nav aria-label="Menu">
             <ul>
-              <li><NavLink to="/" end onClick={onClose}>Home</NavLink></li>
               {NAV.map((n) => (
                 <li key={n.to}>
-                  <NavLink to={n.to} onClick={onClose}>{n.label}</NavLink>
+                  <NavLink to={n.to} end={n.to === '/'} onClick={onClose}>{n.label}</NavLink>
                 </li>
               ))}
             </ul>

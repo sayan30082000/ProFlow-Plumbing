@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Kinetic } from './Kinetic';
 
 interface Props {
   id: string;
@@ -14,7 +15,7 @@ export function SectionHeading({ id, label, title, aside, as: H = 'h2' }: Props)
     <div className="sec-head">
       <div>
         <p className="label">{label}</p>
-        <H id={id}>{title}</H>
+        <H id={id}>{typeof title === 'string' ? <Kinetic text={title} /> : title}</H>
       </div>
       {aside && <div className="aside">{aside}</div>}
     </div>

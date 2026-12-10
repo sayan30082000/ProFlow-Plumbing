@@ -3,6 +3,7 @@ import { business } from '../content/business';
 import { photos } from '../content/photos';
 import { hasFinePointer, hasWebGL, isSmallScreen } from '../lib/env';
 import { gsap, ScrollTrigger } from '../lib/gsap';
+import { INTRO_DONE, introCovering } from '../lib/intro';
 import { useTorch } from '../lib/torch';
 import { useReducedMotion } from '../hooks/useMedia';
 import { createCtrl, type ValveCtrl } from '../three/ctrl';
@@ -13,6 +14,7 @@ import { Ph } from './Ph';
 import { Photo } from './Photo';
 import { StatusPanel } from './StatusPanel';
 import { ValvePoster } from './ValvePoster';
+import { Kinetic } from './Kinetic';
 
 const ValveCanvas = lazy(() => import('../three/ValveCanvas'));
 
@@ -47,6 +49,16 @@ export function ValveHero() {
   useEffect(() => {
     setWebgl(hasWebGL());
   }, []);
+
+  // while the opening title plays, keep the still valve: starting WebGL then would stutter the title
+  const [introBusy, setIntroBusy] = useState(introCovering);
+  useEffect(() => {
+    if (!introBusy) return;
+    const done = () => setIntroBusy(false);
+    window.addEventListener(INTRO_DONE, done);
+    if (!introCovering()) done();
+    return () => window.removeEventListener(INTRO_DONE, done);
+  }, [introBusy]);
 
   // pause the scene when the hero is off-screen or the tab is hidden
   useEffect(() => {
@@ -124,7 +136,7 @@ export function ValveHero() {
   }, []);
 
   const onReady = useCallback(() => setReady(true), []);
-  const show3d = webgl && !failed;
+  const show3d = webgl && !failed && !introBusy;
 
   return (
     <section
@@ -165,7 +177,7 @@ export function ValveHero() {
             </span>
           </p>
           <h1 id="hero-title">
-            Burst pipe at 2am? <span className="l2">We pick up.</span>
+            <Kinetic text="Burst pipe at 2am?" /> <span className="l2"><Kinetic text="We pick up." start={4} /></span>
           </h1>
           <p className="lede">
             Licensed plumbers for burst pipes, blocked drains, hidden leaks and hot water across <Ph after=".">{business.serviceArea}</Ph>{' '}

@@ -4,6 +4,7 @@ import { BookButton } from '../components/Button';
 import { CallLink } from '../components/CallLink';
 import { Seo } from '../components/Seo';
 import { ValvePoster } from '../components/ValvePoster';
+import { Kinetic } from '../components/Kinetic';
 
 export default function NotFound() {
   return (
@@ -16,7 +17,7 @@ export default function NotFound() {
           </div>
           <div className="nf-copy">
             <p className="label">Error 404: dead line</p>
-            <h1 id="page-title">Nobody’s at this address.</h1>
+            <h1 id="page-title"><Kinetic text="Nobody’s at this address." /></h1>
             <p className="lede">
               We checked under the sink, behind the boiler and in the van. This page isn’t here. It may have moved, or the link has a typo.
             </p>

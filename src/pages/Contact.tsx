@@ -10,6 +10,7 @@ import { Field, ErrIcon } from '../components/Field';
 import { Led } from '../components/Led';
 import { Ph } from '../components/Ph';
 import { Seo } from '../components/Seo';
+import { Kinetic } from '../components/Kinetic';
 
 type Values = {
   name: string;
@@ -112,7 +113,7 @@ export default function Contact() {
         <div className="wrap contact">
           <div className="contact-main">
             <p className="label">Contact</p>
-            <h1 id="page-title">Book a plumber.</h1>
+            <h1 id="page-title"><Kinetic text="Book a plumber." /></h1>
             <p className="lede">
               Fill in the ticket and we call you back to confirm. If water is coming through right now, call instead: <CallLink />
             </p>

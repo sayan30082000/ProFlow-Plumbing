@@ -7,6 +7,7 @@ import { Photo } from '../components/Photo';
 import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
+import { Kinetic } from '../components/Kinetic';
 
 const VISIT = [
   { t: 'You ring or book', d: 'Tell us what you can see. If water is still running, we talk you through shutting it off first.' },
@@ -27,7 +28,7 @@ export default function About() {
         <div className="wrap about-top">
           <div className="about-copy">
             <p className="label">About</p>
-            <h1 id="page-title">Plumbers who pick up the phone.</h1>
+            <h1 id="page-title"><Kinetic text="Plumbers who pick up the phone." /></h1>
             <p className="lede">
               ProFlow Plumbing fixes the things that stop a house working: burst pipes, blocked drains, hidden leaks, cold showers.
               We would rather tell you a part costs less than a new unit than sell you the unit.
@@ -84,7 +85,7 @@ export default function About() {
         <div className="wrap rev-grid">
           <div className="rev-intro">
             <p className="label label--led"><Led />Reviews</p>
-            <h2 id="reviews-title">In customers’ words.</h2>
+            <h2 id="reviews-title"><Kinetic text="In customers’ words." /></h2>
             <p>Three more from the job sheets: a midnight burst, an old house, a new kitchen.</p>
           </div>
           <div className="rev-list">

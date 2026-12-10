@@ -16,6 +16,7 @@ import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { ValveHero } from '../components/ValveHero';
+import { Kinetic } from '../components/Kinetic';
 
 export default function Home() {
   const [sos, ...rest] = services;
@@ -92,7 +93,7 @@ export default function Home() {
         <div className="wrap rev-grid">
           <div className="rev-intro">
             <p className="label">Reviews</p>
-            <h2 id="reviews-title">After the water’s off.</h2>
+            <h2 id="reviews-title"><Kinetic text="After the water’s off." /></h2>
             <p>What customers told us once the job was done and the water was running again.</p>
           </div>
           <div className="rev-list">
@@ -107,7 +108,7 @@ export default function Home() {
         <div className="wrap faq-grid">
           <div className="faq-intro">
             <p className="label">FAQ</p>
-            <h2 id="faq-title">Quick answers.</h2>
+            <h2 id="faq-title"><Kinetic text="Quick answers." /></h2>
             <p>Pricing questions have their own page. <Link className="text-link" to="/pricing">Pricing FAQ</Link></p>
           </div>
           <Faq items={homeFaq} />

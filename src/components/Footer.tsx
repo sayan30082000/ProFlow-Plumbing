@@ -77,7 +77,6 @@ export function Footer() {
           <nav className="f-col" aria-label="Footer">
             <h2>Pages</h2>
             <ul>
-              <li><Link to="/">Home</Link></li>
               {NAV.map((n) => (
                 <li key={n.to}><Link to={n.to}>{n.label}</Link></li>
               ))}

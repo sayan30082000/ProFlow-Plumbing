@@ -23,6 +23,7 @@ export function Header() {
   const headRef = useRef<HTMLElement>(null);
   const beamRef = useRef<HTMLSpanElement>(null);
   const glintRef = useRef<HTMLSpanElement>(null);
+  const pipeRef = useRef<HTMLSpanElement>(null);
   const location = useLocation();
   const reduced = useReducedMotion();
   const [fine] = useState(hasFinePointer);
@@ -48,6 +49,25 @@ export function Header() {
     glint.style.opacity = String(near);
   }, fine && !reduced);
 
+  // the pipe along the header's bottom edge fills with water as you read down the page (moodboard: Étale depth meter)
+  useEffect(() => {
+    const pipe = pipeRef.current;
+    if (!pipe) return;
+    let raf = 0;
+    const fill = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      pipe.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(fill); };
+    fill();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    const ro = new ResizeObserver(on);
+    ro.observe(document.body);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); ro.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+
   return (
     <>
       <div className="topbar">
@@ -66,6 +86,7 @@ export function Header() {
       </div>
 
       <header className="site-header" ref={headRef}>
+        <span className="pipe-fill" ref={pipeRef} aria-hidden="true" />
         <span className="torch-clip" aria-hidden="true">
           <span className="torch-beam" ref={beamRef} />
           <span className="torch-glint" ref={glintRef} />
@@ -76,7 +97,7 @@ export function Header() {
             <ul>
               {NAV.map((n) => (
                 <li key={n.to}>
-                  <NavLink to={n.to}>{n.label}</NavLink>
+                  <NavLink to={n.to} end={n.to === '/'}>{n.label}</NavLink>
                 </li>
               ))}
             </ul>

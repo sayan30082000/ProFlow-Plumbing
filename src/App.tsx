@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { SiteIntro } from './components/SiteIntro';
+import { useSiteMotion } from './lib/reveal';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -39,6 +41,7 @@ export default function App() {
   const location = useLocation();
   const reduce = useReducedMotion();
   const navigated = useArrival(location.pathname, location.hash);
+  useSiteMotion();
 
   return (
     <>
@@ -78,6 +81,7 @@ export default function App() {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <SiteIntro />
     </>
   );
 }

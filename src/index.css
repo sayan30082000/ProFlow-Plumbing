@@ -412,6 +412,48 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .rev blockquote p::after { content: "”"; color: var(--color-cyan); }
 .rev-area { font-size: var(--text-sm); font-weight: 400; color: var(--color-soft); }
 
+/* ---------- reviews on a 3D rail (Services). Live: pinned, scroll slides the cards sideways (ReviewStage.tsx) ---------- */
+.reviews-3d { --rv-w: min(440px, 82vw); --rv-gap: var(--spacing-6); position: relative; background: var(--color-night); border-top: 1px solid var(--color-line); overflow-x: clip; }
+.rv-stage { padding-block: var(--spacing-8) var(--spacing-7); }
+.reviews-3d .sec-head { margin-bottom: var(--spacing-5); }
+.rv-view { perspective: 1300px; perspective-origin: 50% 45%; padding-block: var(--spacing-5); }
+.rv-track { display: flex; gap: var(--rv-gap); padding-inline: calc((100% - var(--rv-w)) / 2); transform-style: preserve-3d; will-change: transform; }
+.rv-card { flex: none; width: var(--rv-w); display: flex; transform-style: preserve-3d; will-change: transform, opacity; }
+.rv-card figure {
+  flex: 1; display: flex; flex-direction: column; gap: var(--spacing-4); min-height: 300px; padding: var(--spacing-6);
+  background: linear-gradient(160deg, var(--color-panel-2), var(--color-panel) 70%); border: 1px solid var(--color-line-2); border-radius: var(--radius-2);
+  transition: border-color var(--duration-ui) ease, box-shadow var(--duration-fade) var(--ease-out);
+}
+.rv-card[data-on] figure { border-color: var(--color-cyan); box-shadow: 0 0 0 1px var(--color-cyan-glow), 0 40px 90px -40px var(--color-cyan-glow); }
+.rv-card .ico { width: 36px; height: 36px; color: var(--color-cyan); }
+.rv-card blockquote { flex: 1; font-size: var(--text-lg); line-height: 1.5; text-wrap: pretty; }
+.rv-card blockquote p::before { content: "“"; color: var(--color-cyan); margin-left: -0.45em; }
+.rv-card blockquote p::after { content: "”"; color: var(--color-cyan); }
+.rv-card figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacing-1) var(--spacing-3); padding-top: var(--spacing-4); border-top: 1px solid var(--color-line); }
+.rv-name { font-weight: 600; }
+.rv-card .label { font-size: var(--text-xs); }
+.rv-foot { display: flex; align-items: center; gap: var(--spacing-5); margin-top: var(--spacing-4); }
+.rv-count { font-family: var(--font-head); font-weight: 600; font-size: var(--text-lg); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--color-soft); }
+.rv-count span { color: var(--color-white); }
+.rv-pipe { flex: 1; height: 2px; background: var(--color-line-2); border-radius: 2px; overflow: hidden; }
+.rv-pipe span { display: block; height: 100%; background: var(--color-cyan); box-shadow: 0 0 12px var(--color-cyan-glow); transform: scaleX(0); transform-origin: left; }
+.rv-note { font-size: var(--text-xs); color: var(--color-soft); }
+.reviews-3d.is-live .rv-stage {
+  position: sticky; top: var(--stage-top, var(--spacing-head)); height: var(--stage-h, calc(100svh - var(--spacing-head)));
+  display: flex; flex-direction: column; padding-block: var(--spacing-7) var(--spacing-6); /* same as the pinned .how-stage */
+}
+.reviews-3d.is-live .rv-stage > .wrap { width: 100%; }
+/* heading at the top, the line of cards centred in the room left, the counter at the foot */
+.reviews-3d.is-live .rv-view { flex: 1; min-height: 0; display: flex; align-items: center; }
+.reviews-3d.is-live .rv-track { width: 100%; }
+@media (max-height: 860px) { .reviews-3d.is-live .rv-stage { padding-block: var(--spacing-6) var(--spacing-4); } }
+/* no motion / short screens: a plain row to swipe, each card snapping to the centre */
+.reviews-3d:not(.is-live) .rv-view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.reviews-3d:not(.is-live) .rv-card { scroll-snap-align: center; }
+.reviews-3d:not(.is-live) .rv-count, .reviews-3d:not(.is-live) .rv-pipe { display: none; }
+/* the closing panel sits the same 80px below the last content as on the other pages (the stage already ends with 24px) */
+.reviews-3d + .closing { padding-top: calc(var(--spacing-8) - var(--spacing-6)); }
+
 /* ---------- faq ---------- */
 .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-5); row-gap: var(--spacing-6); }
 .faq-intro { grid-column: 1 / span 4; }
@@ -732,4 +774,154 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   .form { padding: var(--spacing-5) var(--spacing-4); }
   .gallery { grid-template-columns: 1fr; grid-auto-rows: 62vw; }
   .g-a, .g-d { grid-column: auto; }
+}
+
+/* ============================================================
+   Motion pass (Dec 10): one system for every page.
+   Reveal + kinetic headings are driven by lib/reveal.ts; nothing is hidden unless it runs,
+   and none of it runs with reduced motion.
+   ============================================================ */
+
+/* kinetic type: each word rises out of its own clipped slot */
+.kt .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.kt .w > span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the hero headline plays on load, after the label */
+  .hero .kt .w > span { animation: kt-rise 900ms var(--ease-out) both; animation-delay: calc(var(--wi, 0) * 70ms + 180ms); }
+  .hero-copy > .label, .hero-copy > .lede, .hero-copy > .cta-stack, .hero .status, .hero .trust li {
+    animation: rise-in 800ms var(--ease-out) both;
+  }
+  .hero-copy > .label { animation-delay: 60ms; }
+  .hero-copy > .lede { animation-delay: 620ms; }
+  .hero-copy > .cta-stack { animation-delay: 740ms; }
+  .hero .status { animation-delay: 860ms; }
+  .hero .trust li { animation-delay: calc(980ms + var(--ti, 0) * 70ms); }
+  .hero .trust li:nth-child(2) { --ti: 1; }
+  .hero .trust li:nth-child(3) { --ti: 2; }
+  .hero .trust li:nth-child(4) { --ti: 3; }
+
+  @keyframes kt-rise { from { transform: translateY(108%); } to { transform: none; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* scroll reveal: blocks lift in; siblings follow one after another */
+  .rv {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--ri, 0) * 70ms);
+  }
+  .rv.is-in { opacity: 1; transform: none; }
+  .rv .kt .w > span { transform: translateY(108%); transition: transform 900ms var(--ease-out); transition-delay: calc(var(--ri, 0) * 70ms + var(--wi, 0) * 50ms + 80ms); }
+  .rv.is-in .kt .w > span { transform: none; }
+  /* rate-card rows and fact rows: a shorter, quieter rise */
+  .jobs tr.rv, .facts > div.rv { transform: translateY(10px); transition-delay: calc(var(--ri, 0) * 45ms); }
+  .jobs tr.rv.is-in, .facts > div.rv.is-in { transform: none; }
+
+  /* photos open from the bottom like a lid lifting, and settle from a slight zoom */
+  .photo.rv { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round var(--radius-2)); transition: clip-path 1100ms var(--ease-in-out); transition-delay: calc(var(--ri, 0) * 90ms); }
+  .photo.rv.is-in { clip-path: inset(0 0 0 0 round var(--radius-2)); }
+  .photo.rv img { transform: scale(1.14); transition: transform 1500ms var(--ease-out); transition-delay: inherit; }
+  .photo.rv.is-in img { transform: none; }
+
+  /* about: the visit numbers count off as the step lands */
+  .visit li.rv .visit-n { opacity: 0; transform: translateY(-10px); transition: opacity 500ms ease, transform 700ms var(--ease-out); transition-delay: calc(var(--ri, 0) * 70ms + 260ms); }
+  .visit li.rv.is-in .visit-n { opacity: 1; transform: none; }
+
+  /* the closing panel's cyan rule draws across when it arrives */
+  .closing-in.rv::before { transform: scaleX(0); transition: transform 1200ms var(--ease-in-out) 200ms; }
+  .closing-in.rv.is-in::before { transform: none; }
+
+  /* buttons: a light passes across on hover */
+  .btn { position: relative; overflow: hidden; isolation: isolate; }
+  .btn::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.2) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::after { transform: translateX(120%); transition: transform 750ms var(--ease-out); }
+  }
+
+  /* FAQ answers slide open instead of snapping (browsers without support just open) */
+  :root { interpolate-size: allow-keywords; }
+  .faq-list details::details-content { block-size: 0; overflow: hidden; transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete; }
+  .faq-list details[open]::details-content { block-size: auto; }
+}
+
+/* lit cards (moodboard: Factura cursor-lit nav): a soft cyan light follows the mouse across a card */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover, .plan:hover, .closing-in:hover, .faq-list details:hover {
+    background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(2 219 242 / 0.1), transparent 65%);
+  }
+  .card:hover, .plan:not(.plan--hl):hover, .faq-list details:hover { border-color: var(--color-line-2); }
+  .plan { transition: border-color var(--duration-ui) ease; }
+}
+
+/* the pipe along the bottom of the header fills as you read down the page */
+.pipe-fill {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--color-royal), var(--color-cyan));
+  box-shadow: 0 0 10px var(--color-cyan-glow);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+@media print {
+  .rv, .rv .kt .w > span, .photo.rv, .photo.rv img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+
+/* ============================================================
+   Opening title (SiteIntro.tsx): once per visit, plays by itself.
+   ============================================================ */
+.intro-panel {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #0b1f5c 0%, var(--color-night) 62%);
+  clip-path: inset(0 0 0 0);
+}
+.intro-grid {
+  position: absolute; inset: -2px; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 45%, #000 0%, transparent 75%);
+}
+.intro-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: var(--spacing-gutter); }
+.intro-mark { width: auto; height: clamp(56px, 9vw, 96px); margin-bottom: var(--spacing-5); filter: drop-shadow(0 0 24px rgb(4 65 207 / 0.6)); }
+.intro-name {
+  display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.28em; row-gap: 0;
+  font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.95;
+  font-size: clamp(3.25rem, 11vw, 9.5rem); color: var(--color-white);
+}
+.intro-word { display: inline-flex; }
+.intro-word--2 { color: var(--color-cyan); }
+.intro-ch { display: inline-block; }
+.intro-line { display: block; width: min(560px, 72vw); height: 2px; margin-top: var(--spacing-5); background: linear-gradient(90deg, var(--color-cyan-clear), var(--color-cyan) 25%, var(--color-cyan) 75%, var(--color-cyan-clear)); box-shadow: 0 0 18px var(--color-cyan-glow); }
+.intro-tag { margin-top: var(--spacing-4); font-family: var(--font-head); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: var(--text-sm); color: var(--color-soft); }
+.intro-panel.is-out { pointer-events: none; animation: intro-lift 850ms var(--ease-in-out) both; }
+.intro-panel.is-out .intro-in { animation: intro-away 700ms var(--ease-in-out) both; }
+@keyframes intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes intro-away { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-48px) scale(1.04); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-grid { animation: intro-grid 2600ms var(--ease-out) both; }
+  .intro-mark { animation: intro-mark 700ms var(--ease-out) 80ms both; }
+  /* letters zoom in one after another, first to last: from big and blurred to sharp */
+  .intro-ch { animation: intro-zoom 680ms var(--ease-out) both; animation-delay: calc(300ms + var(--ci, 0) * 55ms); }
+  .intro-line { transform-origin: center; animation: intro-line 650ms var(--ease-in-out) 1500ms both; }
+  .intro-tag { animation: rise-in 600ms var(--ease-out) 1800ms both; }
+  @keyframes intro-zoom {
+    0% { opacity: 0; transform: scale(3.2); filter: blur(14px); }
+    60% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes intro-mark { from { opacity: 0; transform: scale(0.6) translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes intro-line { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes intro-grid { from { opacity: 0; transform: scale(1.15); } to { opacity: 0.5; transform: none; } }
+  /* the hero waits behind the panel, then plays its own entrance as the panel lifts */
+  html.intro .hero, html.intro .hero * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-panel { animation: fade-in 300ms ease both; }
+  .intro-panel.is-out { animation: fade-out 300ms ease both; }
+  .intro-panel.is-out .intro-in { animation: none; }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }

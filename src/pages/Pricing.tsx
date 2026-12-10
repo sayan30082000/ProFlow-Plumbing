@@ -8,6 +8,7 @@ import { Ph } from '../components/Ph';
 import { PricingCards } from '../components/PricingCard';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
+import { Kinetic } from '../components/Kinetic';
 
 export default function Pricing() {
   return (
@@ -34,7 +35,7 @@ export default function Pricing() {
         <div className="wrap jobs-grid">
           <div className="jobs-intro">
             <p className="label">Common jobs</p>
-            <h2 id="jobs-title">What most jobs start at.</h2>
+            <h2 id="jobs-title"><Kinetic text="What most jobs start at." /></h2>
             <p>Standard parts and labour included. Bigger or unusual jobs are priced on site, in writing, before anything starts.</p>
           </div>
           <table className="jobs">
@@ -59,7 +60,7 @@ export default function Pricing() {
         <div className="wrap faq-grid">
           <div className="faq-intro">
             <p className="label">Pricing FAQ</p>
-            <h2 id="pfaq-title">Money questions, straight answers.</h2>
+            <h2 id="pfaq-title"><Kinetic text="Money questions, straight answers." /></h2>
           </div>
           <Faq items={pricingFaq} />
         </div>
