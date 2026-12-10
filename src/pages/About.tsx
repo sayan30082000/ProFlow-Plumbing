@@ -8,8 +8,10 @@ import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { Kinetic } from '../components/Kinetic';
-import { useGalleryFlow } from '../lib/galleryFlow';
-import { useRef } from 'react';
+import { FLOW_SETS, useFlowStrip } from '../lib/galleryFlow';
+import { useRef, type CSSProperties } from 'react';
+
+const STRIP = [photos.sinkBlue3, photos.gloves, photos.redValve, photos.wrenches];
 
 const VISIT = [
   { t: 'You ring or book', d: 'Tell us what you can see. If water is still running, we talk you through shutting it off first.' },
@@ -19,8 +21,8 @@ const VISIT = [
 ];
 
 export default function About() {
-  const galleryRef = useRef<HTMLDivElement>(null);
-  useGalleryFlow(galleryRef);
+  const flowRef = useRef<HTMLDivElement>(null);
+  useFlowStrip(flowRef);
   return (
     <>
       <Seo
@@ -76,11 +78,17 @@ export default function About() {
             title="Under sinks, behind walls."
             aside={<p>Placeholder photos for now. These are swapped for ProFlow’s own job photos.</p>}
           />
-          <div className="gallery" ref={galleryRef}>
-            <Photo photo={photos.sinkBlue3} sizes="(max-width: 767px) 100vw, 50vw" className="g-a" />
-            <Photo photo={photos.gloves} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-b" />
-            <Photo photo={photos.redValve} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-c" />
-            <Photo photo={photos.wrenches} sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 800, 1200]} className="g-d" />
+        </div>
+        {/* full width: the strip flows left to right on its own and faster while you scroll */}
+        <div className="flow" ref={flowRef}>
+          <div className="flow-track">
+            {Array.from({ length: FLOW_SETS }, (_, set) =>
+              STRIP.map((ph, i) => (
+                <div className="flow-card" key={`${set}-${i}`} style={{ '--ar': Math.min(1.6, Math.max(0.72, ph.w / ph.h)).toFixed(3) } as CSSProperties} aria-hidden={set > 0 || undefined}>
+                  <Photo photo={ph} sizes="(max-width: 767px) 80vw, 40vw" widths={[480, 800, 1200]} decorative={set > 0} />
+                </div>
+              )),
+            )}
           </div>
         </div>
       </section>

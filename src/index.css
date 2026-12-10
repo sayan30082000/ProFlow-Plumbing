@@ -939,7 +939,7 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .sc-stage > .wrap { width: 100%; }
 .sc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-7); height: 100%; }
 .sc-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--spacing-5); min-height: 0; }
-.sc-right { grid-column: 6 / span 7; display: grid; min-height: 0; align-content: start; }
+.sc-right { grid-column: 6 / span 7; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; }
 
 /* the index: a rail that fills with your progress and a pointer that glides to the service you are on */
 .sc-index { --row: 46px; position: relative; padding-left: var(--spacing-5); }
@@ -981,7 +981,7 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .sc-chip .ico { width: 18px; height: 18px; color: var(--color-cyan); }
 
 /* the job sheet: the old one fades out quickly, the new one's parts rise in one after another */
-.sc-sheet { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--spacing-5); visibility: hidden; transition: visibility 0s linear 450ms; }
+.sc-sheet { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-5); /* fills the stage: top meets the index, the book line meets the photo foot */ visibility: hidden; transition: visibility 0s linear 450ms; }
 .sc-sheet[data-on] { visibility: visible; transition-delay: 0s; }
 .sc-k { opacity: 0; transform: translateY(-10px); transition: opacity 350ms ease, transform 450ms ease; }
 .sc-sheet[data-on] .sc-k {
@@ -1071,3 +1071,63 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 /* About gallery: scroll-driven drift and zoom (lib/galleryFlow.ts) */
 .gallery .photo { will-change: transform, clip-path; }
 .gallery .photo img { transform-origin: 50% 50%; will-change: transform; }
+
+/* ---------- price cards as job tickets ---------- */
+.plan {
+  --notch: 190px;
+  /* punched notches either side of the tear line */
+  -webkit-mask:
+    radial-gradient(circle 12px at 0 var(--notch), #0000 96%, #000 100%) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% var(--notch), #0000 96%, #000 100%) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 12px at 0 var(--notch), #0000 96%, #000 100%) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% var(--notch), #0000 96%, #000 100%) 100% 0 / 51% 100% no-repeat;
+}
+.plan .price { border-bottom-color: transparent; }
+/* the tear line: dashes with water running along them */
+.plan::after {
+  content: ""; position: absolute; left: 18px; right: 18px; top: calc(var(--notch) - 1px); height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent) -40% 0 / 40% 100% no-repeat, var(--color-line-2);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, #0000 9px 15px);
+  mask: repeating-linear-gradient(90deg, #000 0 9px, #0000 9px 15px);
+}
+.ticket-no {
+  position: absolute; top: var(--spacing-5); right: var(--spacing-6); display: flex; align-items: center; gap: var(--spacing-2);
+  font-family: var(--font-head); font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-soft);
+}
+/* a tiny barcode, the way a printed job ticket has one */
+.ticket-no i {
+  display: block; width: 34px; height: 14px; opacity: 0.6;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 7px, transparent 7px 10px);
+}
+.plan--hl .ticket-no { color: var(--color-cyan); }
+.plan .flag { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan::after { animation: ticket-flow 3.2s var(--ease-in-out) infinite; }
+  .plan:nth-child(2)::after { animation-delay: 1.1s; }
+  .plan:nth-child(3)::after { animation-delay: 2.2s; }
+  @keyframes ticket-flow { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
+  /* resting: the featured ticket stands a little forward; hover: tilt toward the pointer and lift */
+  .plan:not(.rv) {
+    transform: perspective(1000px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 500ms var(--ease-out), box-shadow 600ms var(--ease-out), border-color var(--duration-ui) ease;
+  }
+  .plan--hl { --lift: -14px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .plan:not(.rv):hover { --lift: -8px; transition: transform 180ms linear, box-shadow 600ms var(--ease-out); }
+  .plan--hl:not(.rv):hover { --lift: -20px; }
+}
+@media (max-width: 1023px) { .plan--hl { --lift: 0px; } .ticket-no { right: var(--spacing-5); } }
+
+/* About photo strip (lib/galleryFlow.ts): full width, flowing left to right */
+.flow { --fh: clamp(240px, 32vw, 440px); overflow-x: auto; scrollbar-width: none; padding-block: var(--spacing-4); }
+.flow::-webkit-scrollbar { display: none; }
+.flow.is-live { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.flow-track { display: flex; align-items: center; gap: var(--spacing-5); width: max-content; padding-inline: var(--spacing-gutter); will-change: transform; }
+.flow.is-live .flow-track { padding-inline: 0; }
+.flow-card { flex: none; height: var(--fh); width: calc(var(--fh) * var(--ar, 1.3)); border-radius: var(--radius-2); overflow: hidden; will-change: transform; box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.8); }
+.flow-card .photo { width: 100%; height: 100%; }
+.flow-card img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+@media (max-width: 767px) { .flow { --fh: 52vw; } .flow-track { gap: var(--spacing-4); } }
