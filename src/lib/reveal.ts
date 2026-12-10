@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 const TARGETS = [
   '.sec-head', '.rev-intro', '.faq-intro', '.jobs-intro', '.about-copy', '.contact-main > :not(.console)', '.console',
   '.svc > li', '.plans > .plan', '.rev-list > .rev', '.faq-list > details', '.jobs tbody tr', '.facts > div',
-  '.visit > li', '.gallery > .photo', '.sheet-head', '.sheet-photo', '.sheet-cols', '.board-index',
+  '.visit > li', '.sheet-head', '.sheet-photo', '.sheet-cols', '.board-index',
   '.legal-note', '.closing-in', '.not-found > *',
 ].join(',');
 

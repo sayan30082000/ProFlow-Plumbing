@@ -8,6 +8,8 @@ import { Review } from '../components/ReviewSlot';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { Kinetic } from '../components/Kinetic';
+import { useGalleryFlow } from '../lib/galleryFlow';
+import { useRef } from 'react';
 
 const VISIT = [
   { t: 'You ring or book', d: 'Tell us what you can see. If water is still running, we talk you through shutting it off first.' },
@@ -17,6 +19,8 @@ const VISIT = [
 ];
 
 export default function About() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  useGalleryFlow(galleryRef);
   return (
     <>
       <Seo
@@ -49,7 +53,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec how" aria-labelledby="visit-title">
+      <section className="sec band" aria-labelledby="visit-title">
         <div className="wrap">
           <SectionHeading id="visit-title" label="How a visit works" title="Four things happen. In this order." />
           <ol className="visit">
@@ -72,7 +76,7 @@ export default function About() {
             title="Under sinks, behind walls."
             aside={<p>Placeholder photos for now. These are swapped for ProFlow’s own job photos.</p>}
           />
-          <div className="gallery">
+          <div className="gallery" ref={galleryRef}>
             <Photo photo={photos.sinkBlue3} sizes="(max-width: 767px) 100vw, 50vw" className="g-a" />
             <Photo photo={photos.gloves} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-b" />
             <Photo photo={photos.redValve} sizes="(max-width: 767px) 100vw, 25vw" widths={[480, 800]} className="g-c" />

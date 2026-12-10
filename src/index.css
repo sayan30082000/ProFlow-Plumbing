@@ -925,3 +925,149 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
   @keyframes fade-out { to { opacity: 0; } }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* ============================================================
+   Services stage (ServiceShowcase.tsx): one service at a time, pinned; scroll moves to the next.
+   ============================================================ */
+.page-top--stage { padding-bottom: var(--spacing-8); }
+.sc { position: relative; border-top: 1px solid var(--color-line); }
+.sc-anchor { position: absolute; left: 0; top: calc(var(--i) * var(--sc-step, 0px)); width: 1px; height: 1px; scroll-margin-top: var(--stage-top, var(--spacing-head)); }
+.sc-stage {
+  position: sticky; top: var(--stage-top, var(--spacing-head)); height: var(--stage-h, calc(100svh - var(--spacing-head)));
+  display: flex; padding-block: var(--spacing-7) var(--spacing-6); /* same as the other pinned stages */
+}
+.sc-stage > .wrap { width: 100%; }
+.sc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-7); height: 100%; }
+.sc-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--spacing-5); min-height: 0; }
+.sc-right { grid-column: 6 / span 7; display: grid; min-height: 0; align-content: start; }
+
+/* the index: a rail that fills with your progress and a pointer that glides to the service you are on */
+.sc-index { --row: 46px; position: relative; padding-left: var(--spacing-5); }
+.sc-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--color-line-2); border-radius: 2px; overflow: hidden; }
+.sc-rail i { position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-royal), var(--color-cyan)); transform: scaleY(0); transform-origin: top; }
+.sc-pointer {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--row); pointer-events: none; border-radius: var(--radius-2);
+  background: linear-gradient(90deg, rgb(2 219 242 / 0.14), rgb(2 219 242 / 0.02) 70%);
+  box-shadow: inset 2px 0 0 var(--color-cyan);
+  transform: translateY(calc(var(--at, 0) * var(--row))); transition: transform 700ms var(--ease-in-out);
+}
+.sc-index ol { position: relative; }
+.sc-index a {
+  display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-3);
+  height: var(--row); padding-inline: var(--spacing-3); text-decoration: none; color: var(--color-soft);
+  font-family: var(--font-head); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-size: var(--text-lg);
+  transition: color 500ms ease;
+}
+.sc-num { font-size: var(--text-sm); color: var(--color-line-2); font-variant-numeric: tabular-nums; transition: color 500ms ease; }
+.sc-from { font-family: var(--font-body); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: var(--text-sm); color: var(--color-soft); opacity: 0.7; transition: opacity 500ms ease, color 500ms ease; }
+.sc-index a[aria-current="true"] { color: var(--color-white); }
+.sc-index a[aria-current="true"] .sc-num, .sc-index a[aria-current="true"] .sc-from { color: var(--color-cyan); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .sc-index a:hover { color: var(--color-white); } }
+
+/* the photo: the next one fades in over the last while each eases back from a slow zoom */
+.sc-frame { position: relative; flex: 1; min-height: 200px; border-radius: var(--radius-2); overflow: hidden; background: var(--color-panel); border: 1px solid var(--color-line); }
+.sc-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1000ms var(--ease-in-out); }
+.sc-shot[data-on] { opacity: 1; }
+.sc-shot .photo { position: absolute; inset: 0; margin: 0; }
+.sc-shot img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; will-change: transform; }
+.sc-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(5 11 30 / 0.75), transparent 45%); pointer-events: none; }
+.sc-chip {
+  position: absolute; left: var(--spacing-4); bottom: var(--spacing-4); z-index: 1; display: inline-flex; align-items: center; gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3); border-radius: 999px; background: rgb(5 11 30 / 0.7); border: 1px solid var(--color-line-2);
+  backdrop-filter: blur(6px); font-size: var(--text-sm); font-weight: 500;
+  opacity: 0; transform: translateY(10px); transition: opacity 600ms ease, transform 800ms var(--ease-out);
+}
+.sc-shot[data-on] .sc-chip { opacity: 1; transform: none; transition-delay: 450ms; }
+.sc-chip .ico { width: 18px; height: 18px; color: var(--color-cyan); }
+
+/* the job sheet: the old one fades out quickly, the new one's parts rise in one after another */
+.sc-sheet { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--spacing-5); visibility: hidden; transition: visibility 0s linear 450ms; }
+.sc-sheet[data-on] { visibility: visible; transition-delay: 0s; }
+.sc-k { opacity: 0; transform: translateY(-10px); transition: opacity 350ms ease, transform 450ms ease; }
+.sc-sheet[data-on] .sc-k {
+  opacity: 1; transform: none;
+  transition: opacity 700ms ease, transform 900ms var(--ease-out); transition-delay: calc(250ms + var(--k, 0) * 70ms);
+}
+.sc-sheet:not([data-on]) .sc-k { transform: translateY(-10px); }
+.sc-sheet .label { display: flex; align-items: center; gap: var(--spacing-3); }
+.sc-count { color: var(--color-white); font-variant-numeric: tabular-nums; }
+.sc-sheet h2 { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: var(--leading-tight, 0.95); }
+.sc-short { font-size: var(--text-lg); color: var(--color-soft); max-width: 46ch; }
+.sc-sheet h3 { margin-bottom: var(--spacing-3); }
+.sc-signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3) var(--spacing-5); }
+.sc-signs li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--spacing-3); font-size: var(--text-sm); }
+.sc-signs .tick { width: 20px; height: 20px; color: var(--color-cyan); }
+.sc-how p { color: var(--color-soft); font-size: var(--text-sm); max-width: 70ch; }
+.sc-how p + p { margin-top: var(--spacing-2); }
+.sc-wait { padding: var(--spacing-4); border: 1px solid var(--color-line-2); border-radius: var(--radius-2); background: var(--color-panel); font-size: var(--text-sm); }
+.sc-wait .label { display: block; margin-bottom: var(--spacing-1); }
+.sc-act { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--spacing-3) var(--spacing-5); font-size: var(--text-lg); }
+.sc-price { font-family: var(--font-head); font-weight: 600; color: var(--color-cyan); letter-spacing: 0.02em; }
+
+/* tighter type when the screen is short: the stage tries this before falling back to the long board */
+.sc.is-tight .sc-stage { padding-block: var(--spacing-4) var(--spacing-3); }
+.sc.is-tight .sc-sheet { gap: var(--spacing-4); }
+.sc.is-tight .sc-sheet h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+.sc.is-tight .sc-short { font-size: var(--text-md); }
+.sc.is-tight .sc-index { --row: 40px; }
+.sc.is-tight .sc-index a { font-size: var(--text-md); }
+.sc + .reviews-3d { border-top: 1px solid var(--color-line); }
+.sc.is-tight .sc-sheet { gap: var(--spacing-3); }
+.sc.is-tight .sc-short { max-width: none; }
+.sc.is-tight .sc-sheet h3 { margin-bottom: var(--spacing-2); }
+.sc.is-tight .sc-signs { gap: var(--spacing-2) var(--spacing-5); }
+.sc.is-tight .sc-how { columns: 2; column-gap: var(--spacing-6); }
+.sc.is-tight .sc-how h3 { column-span: all; }
+.sc.is-tight .sc-how p { break-inside: avoid; font-size: 0.875rem; line-height: 1.5; }
+.sc.is-tight .sc-wait { padding: var(--spacing-3) var(--spacing-4); line-height: 1.45; }
+.sc.is-tight .sc-act { font-size: var(--text-md); }
+
+/* ============================================================
+   Price cards: softer surfaces, a slow light around the featured card, prices that count up.
+   ============================================================ */
+.count { display: inline-grid; }
+.count-ghost, .count-live { grid-area: 1 / 1; }
+.count-ghost { visibility: hidden; }
+.count-live { text-align: left; }
+
+@property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.plan { background: linear-gradient(165deg, var(--color-panel-2) 0%, var(--color-panel) 65%); position: relative; }
+.plan--hl {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(165deg, #11214a 0%, var(--color-panel-2) 70%) padding-box,
+    conic-gradient(from var(--spin), var(--color-cyan), var(--color-royal) 22%, rgb(2 219 242 / 0.12) 50%, var(--color-royal) 78%, var(--color-cyan)) border-box;
+  box-shadow: 0 40px 90px -45px var(--color-cyan-glow);
+}
+.plan--hl .price { color: var(--color-white); text-shadow: 0 0 28px rgb(2 219 242 / 0.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan--hl { animation: plan-spin 9s linear infinite; }
+  @keyframes plan-spin { to { --spin: 360deg; } }
+  .plan { transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out), border-color var(--duration-ui) ease; }
+  /* list items arrive one after another, just after their card */
+  .plans > .plan.rv li { opacity: 0; transform: translateX(-10px); transition: opacity 600ms ease, transform 800ms var(--ease-out); }
+  .plans > .plan.rv.is-in li { opacity: 1; transform: none; transition-delay: calc(var(--ri, 0) * 70ms + 380ms + var(--li, 0) * 90ms); }
+  .plans > .plan.rv .tick { transform: scale(0.4); opacity: 0; transition: transform 600ms var(--ease-out), opacity 400ms ease; }
+  .plans > .plan.rv.is-in .tick { transform: none; opacity: 1; transition-delay: calc(var(--ri, 0) * 70ms + 480ms + var(--li, 0) * 90ms); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .plan:hover { transform: translateY(-6px); box-shadow: 0 30px 70px -36px rgb(0 0 0 / 0.7); }
+  .plan:not(.plan--hl):hover {
+    background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(2 219 242 / 0.1), transparent 65%), linear-gradient(165deg, var(--color-panel-2) 0%, var(--color-panel) 65%);
+  }
+  .plan--hl:hover {
+    box-shadow: 0 46px 100px -40px var(--color-cyan-glow);
+    background:
+      radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(2 219 242 / 0.12), transparent 65%) padding-box,
+      linear-gradient(165deg, #11214a 0%, var(--color-panel-2) 70%) padding-box,
+      conic-gradient(from var(--spin), var(--color-cyan), var(--color-royal) 22%, rgb(2 219 242 / 0.12) 50%, var(--color-royal) 78%, var(--color-cyan)) border-box;
+  }
+}
+
+/* About: the "How a visit works" band (a plain panel; the pinned rules belong to the home page's .how) */
+.band { background: var(--color-panel); border-block: 1px solid var(--color-line); }
+.band + .closing { padding-top: 0; }
+/* About gallery: scroll-driven drift and zoom (lib/galleryFlow.ts) */
+.gallery .photo { will-change: transform, clip-path; }
+.gallery .photo img { transform-origin: 50% 50%; will-change: transform; }

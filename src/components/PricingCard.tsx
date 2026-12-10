@@ -1,5 +1,7 @@
-import { business } from '../content/business';
+import type { CSSProperties } from 'react';
+import { business, isToken } from '../content/business';
 import { BookButton } from './Button';
+import { CountUp } from './CountUp';
 import { Check } from './Icons';
 import { Ph } from './Ph';
 
@@ -49,12 +51,12 @@ export function PricingCard({ plan, highlight = false, headingLevel = 3 }: { pla
         <H id={hid}>{plan.name}</H>
       </div>
       <p className="price">
-        <Ph>{plan.price}</Ph>
+        {isToken(plan.price) ? <Ph>{plan.price}</Ph> : <CountUp value={plan.price} />}
         {plan.per && <span className="per">{plan.per}</span>}
       </p>
       <ul>
-        {plan.items.map((it) => (
-          <li key={it}>
+        {plan.items.map((it, k) => (
+          <li key={it} style={{ '--li': k } as CSSProperties}>
             <Check />
             <span>
               {it}

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { services } from '../content/services';
 import { ClosingCta } from '../components/ClosingCta';
 import { Check, ServiceIcon } from '../components/Icons';
 import { Photo } from '../components/Photo';
 import { ReviewStage } from '../components/ReviewStage';
+import { SHOWCASE_QUERY, ServiceShowcase } from '../components/ServiceShowcase';
+import { useMediaQuery } from '../hooks/useMedia';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 
@@ -14,8 +16,14 @@ import { Seo } from '../components/Seo';
  */
 export default function Services() {
   const [current, setCurrent] = useState(services[0].slug);
+  // wide screens: the pinned one-at-a-time stage; phones, short screens and reduced motion: the long board
+  const wide = useMediaQuery(SHOWCASE_QUERY);
+  const [tooTight, setTooTight] = useState(false);
+  const onTooTight = useCallback(() => setTooTight(true), []);
+  const stage = wide && !tooTight;
 
   useEffect(() => {
+    if (stage) return;
     const els = services.map((s) => document.getElementById(s.slug)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
       (entries) => {
@@ -27,7 +35,7 @@ export default function Services() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, []);
+  }, [stage]);
 
   return (
     <>
@@ -36,7 +44,7 @@ export default function Services() {
         description="The six jobs ProFlow Plumbing does, in detail: the signs to look for, how we handle each one, and a written price before any work starts."
         path="/services"
       />
-      <section className="sec page-top" aria-labelledby="page-title">
+      <section className={`sec page-top${stage ? ' page-top--stage' : ''}`} aria-labelledby="page-title">
         <div className="wrap">
           <SectionHeading
             as="h1"
@@ -46,6 +54,7 @@ export default function Services() {
             aside={<p>What you might be seeing, what we do about it, and how to book. Every job gets a written price before work starts.</p>}
           />
 
+          {!stage && (
           <div className="board">
             <nav className="board-index" aria-label="Services on this page">
               <ul>
@@ -109,8 +118,10 @@ export default function Services() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </section>
+      {stage && <ServiceShowcase onTooTight={onTooTight} />}
       <ReviewStage />
       <ClosingCta title="Not sure which line it is? Call and describe it." />
     </>
