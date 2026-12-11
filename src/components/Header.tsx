@@ -104,7 +104,7 @@ export function Header() {
           </nav>
           <div className="head-actions">
             <CallLink className="head-call" />
-            <BookButton className="head-book" />
+            <BookButton className="head-book" morph />
             <button
               ref={menuBtn}
               className="menu-btn"
@@ -114,12 +114,11 @@ export function Header() {
               onClick={() => setOpen((o) => !o)}
             >
               <span className="sr">{open ? 'Close menu' : 'Menu'}</span>
+              {/* three lines that fold into a cross as the button rounds into a circle */}
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                {open ? (
-                  <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                ) : (
-                  <path d="M3 7h18M3 12h18M3 17h12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                )}
+                <path className="mb-l mb-1" d="M3 7h18" />
+                <path className="mb-l mb-2" d="M3 12h18" />
+                <path className="mb-l mb-3" d="M3 17h12" />
               </svg>
             </button>
           </div>
