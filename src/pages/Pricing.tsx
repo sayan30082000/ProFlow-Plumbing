@@ -4,7 +4,6 @@ import { ClosingCta } from '../components/ClosingCta';
 import { Faq } from '../components/Faq';
 import { Ph } from '../components/Ph';
 import { PricingCards } from '../components/PricingCard';
-import { RateCard } from '../components/RateCard';
 import { SectionHeading } from '../components/SectionHeading';
 import { Seo } from '../components/Seo';
 import { Kinetic } from '../components/Kinetic';
@@ -30,7 +29,6 @@ export default function Pricing() {
         </div>
       </section>
 
-      <RateCard />
 
       <section className="sec sec--tight" aria-labelledby="pfaq-title">
         <div className="wrap faq-grid">
