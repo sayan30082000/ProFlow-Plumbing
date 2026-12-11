@@ -7,6 +7,7 @@ import { CallLink } from '../components/CallLink';
 import { ClosingCta } from '../components/ClosingCta';
 import { DispatchMap } from '../components/DispatchMap';
 import { Faq } from '../components/Faq';
+import { FaqStage } from '../components/FaqStage';
 import { ServiceIcon } from '../components/Icons';
 import { Led } from '../components/Led';
 import { Ph } from '../components/Ph';
@@ -109,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec sec--tight" aria-labelledby="faq-title">
+      <FaqStage labelledBy="faq-title">
         <div className="wrap faq-grid">
           <div className="faq-intro">
             <p className="label">FAQ</p>
@@ -118,7 +119,7 @@ export default function Home() {
           </div>
           <Faq items={homeFaq} />
         </div>
-      </section>
+      </FaqStage>
 
       <ClosingCta />
     </>

@@ -1497,3 +1497,12 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 .hero-copy { container-type: inline-size; }
 .hero h1 { white-space: nowrap; max-width: none; font-size: min(var(--text-hero), 10.5cqi); }
 .hero h1 .l2 { display: inline; }
+
+/* Home FAQ: the section has the screen to itself, content centred, played by the scroll (FaqStage.tsx).
+   Wide screens with motion: a tall section with a sticky frame below the header, like the Services stage. */
+.faq-stage { padding-block: 0; }
+.faq-sticky { min-height: calc(100svh - var(--spacing-head)); display: flex; align-items: center; padding-block: var(--spacing-8); }
+.faq-sticky > .wrap { width: 100%; }
+.faq-stage .faq-grid { align-items: center; }
+.faq-stage.is-stage { height: calc(210svh - var(--spacing-head)); }
+.faq-stage.is-stage .faq-sticky { position: sticky; top: var(--spacing-head); height: calc(100svh - var(--spacing-head)); min-height: 0; }

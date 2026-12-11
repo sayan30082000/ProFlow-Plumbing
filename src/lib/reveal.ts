@@ -60,7 +60,7 @@ export function useSiteMotion() {
       root.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
         if (el.dataset.rv) return;
         el.dataset.rv = '1';
-        if (el.closest('.hero')) return;
+        if (el.closest('.hero') || el.closest('.faq-stage')) return; // these play their own entrance
         // stagger siblings that arrive together
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(TARGETS)) : [el];
         el.style.setProperty('--ri', String(Math.min(sibs.indexOf(el), MAX_STEP)));
