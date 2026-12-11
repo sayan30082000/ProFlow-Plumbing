@@ -5,6 +5,7 @@ import { ClosingCta } from '../components/ClosingCta';
 import { Check, ServiceIcon } from '../components/Icons';
 import { ZoomThrough } from '../components/ZoomThrough';
 import { ReviewStage } from '../components/ReviewStage';
+import { RateCard } from '../components/RateCard';
 import { SHOWCASE_QUERY, ServiceShowcase } from '../components/ServiceShowcase';
 import { useMediaQuery } from '../hooks/useMedia';
 import { SectionHeading } from '../components/SectionHeading';
@@ -118,6 +119,7 @@ export default function Services() {
         </div>
       </section>
       {stage && <ServiceShowcase onTooTight={onTooTight} />}
+      <RateCard />
       <ReviewStage />
       <ClosingCta title="Not sure which line it is? Call and describe it." />
     </>

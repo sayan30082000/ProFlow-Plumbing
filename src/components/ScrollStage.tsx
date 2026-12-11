@@ -2,24 +2,34 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { gsap } from '../lib/gsap';
 
 /**
- * A section that has the screen to itself and is played by the scroll.
- * Laptops and desktops: the section is tall and its content sits in a sticky frame (the same method as the
- * Services stage, which survives the page-transition wrapper's transform). As the visitor scrolls through it,
- * the intro slides in, then each question rises in turn; the page moves on once the last one is in.
- * Phones and tablets: no stage; each question fades up as it reaches the screen.
+ * A section that has the screen to itself and is played by the scroll (Home FAQ, About "How a visit works").
+ * Laptops and desktops: the section is tall and its content sits in a sticky frame under the header (the same
+ * method as the Services stage, which survives the page-transition wrapper's transform). As the visitor scrolls
+ * through it, the intro slides in, then each item rises in turn; the page moves on once the last one is in.
+ * Phones and tablets: no stage; each item fades up as it reaches the screen.
  * Reduced motion: everything is simply there. Without JS, too: the hidden states are only set by script.
- * The site-wide reveal (lib/reveal.ts) leaves this section alone.
+ * The site-wide reveal (lib/reveal.ts) leaves these sections alone.
  */
 const STAGE = '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
 
-export function FaqStage({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
+interface Props {
+  labelledBy: string;
+  /** extra classes for the section, e.g. "band" for the lighter background */
+  className?: string;
+  /** what slides in first, and the items that rise in turn */
+  intro: string;
+  items: string;
+  children: ReactNode;
+}
+
+export function ScrollStage({ labelledBy, className = '', intro: introSel, items: itemsSel, children }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const intro = el.querySelector('.faq-intro');
-    const items = el.querySelectorAll('.faq-list details');
+    const intro = el.querySelector(introSel);
+    const items = el.querySelectorAll(itemsSel);
     const mm = gsap.matchMedia();
 
     mm.add(STAGE, () => {
@@ -46,11 +56,11 @@ export function FaqStage({ labelledBy, children }: { labelledBy: string; childre
     });
 
     return () => mm.revert();
-  }, []);
+  }, [introSel, itemsSel]);
 
   return (
-    <section ref={ref} className="sec faq-stage" aria-labelledby={labelledBy}>
-      <div className="faq-sticky">{children}</div>
+    <section ref={ref} className={`sec stage ${className}`.trim()} aria-labelledby={labelledBy}>
+      <div className="stage-sticky">{children}</div>
     </section>
   );
 }

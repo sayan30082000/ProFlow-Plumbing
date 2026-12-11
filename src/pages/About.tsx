@@ -10,6 +10,7 @@ import { Seo } from '../components/Seo';
 import { Kinetic } from '../components/Kinetic';
 import { FLOW_SETS, useFlowStrip } from '../lib/galleryFlow';
 import { useRef } from 'react';
+import { ScrollStage } from '../components/ScrollStage';
 
 const STRIP = [photos.sinkBlue3, photos.gloves, photos.redValve, photos.wrenches];
 
@@ -55,7 +56,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec band" aria-labelledby="visit-title">
+      <ScrollStage labelledBy="visit-title" className="band" intro=".sec-head" items=".visit > li">
         <div className="wrap">
           <SectionHeading id="visit-title" label="How a visit works" title="Four things happen. In this order." />
           <ol className="visit">
@@ -68,7 +69,7 @@ export default function About() {
             ))}
           </ol>
         </div>
-      </section>
+      </ScrollStage>
 
       <section className="sec" aria-labelledby="gallery-title">
         <div className="wrap">
