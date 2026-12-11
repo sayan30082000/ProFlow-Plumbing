@@ -1492,3 +1492,8 @@ main p > .text-link, main p > .tel, main li > .text-link { display: inline; min-
 
 /* a small trail of colour follows the mouse on every page (lib/cursorInk.ts), blended as light */
 .cursor-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; mix-blend-mode: screen; filter: blur(5px); }
+
+/* hero heading on one line: the type scales with the text column so the line always fits it exactly */
+.hero-copy { container-type: inline-size; }
+.hero h1 { white-space: nowrap; max-width: none; font-size: min(var(--text-hero), 10.5cqi); }
+.hero h1 .l2 { display: inline; }

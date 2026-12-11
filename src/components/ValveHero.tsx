@@ -202,11 +202,10 @@ export function ValveHero() {
             </span>
           </p>
           <h1 id="hero-title">
-            <Kinetic text="Burst pipe at 2am?" /> <span className="l2"><Kinetic text="We pick up." start={4} /></span>
+            <Kinetic text="Burst pipe?" /> <span className="l2"><Kinetic text="We pick up." start={2} /></span>
           </h1>
           <p className="lede">
-            Licensed plumbers for burst pipes, blocked drains, hidden leaks and hot water across <Ph after=".">{business.serviceArea}</Ph>{' '}
-            The price is agreed in writing before any work begins.
+            Licensed plumbers across <Ph after=",">{business.serviceArea}</Ph> day or night. You agree the price before we start.
           </p>
           <div className="cta-stack">
             <BookButton />
